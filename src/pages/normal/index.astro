@@ -1,15 +1,4 @@
 ---
-import Base from '../../layouts/Base.astro';
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base title="Normal" section="normal">
-  <section class="hero"><h1>Normal first</h1>
-  <p class="lead">Learn what normal looks like in every modality before you look at disease. Each lesson uses a real normal case with an open licence.</p></section>
-  <div class="grid">
-    <div class="card"><span class="tag soon">in preparation</span><h3>Normal CT</h3><p>Abdomen and chest, windowing, normal organs. Planned source: TCIA Pancreas-CT (CC BY 3.0, healthy kidney donors and patients without pancreatic lesions).</p></div>
-    <div class="card"><span class="tag soon">in preparation</span><h3>Normal brain MRI</h3><p>T1, T2, FLAIR in one healthy case. Source being checked for licence (IXI, OpenNeuro).</p></div>
-    <div class="card"><span class="tag soon">in preparation</span><h3>Normal X-ray</h3><p>Chest X-ray. Open-licence images only.</p></div>
-    <div class="card"><span class="tag soon">in preparation</span><h3>Normal ultrasound</h3><p>Open-licence clips and images only.</p></div>
-    <div class="card"><span class="tag soon">in preparation</span><h3>Normal heart sounds</h3><p>S1, S2, splitting. Real recordings with an open licence.</p></div>
-    <div class="card"><span class="tag soon">in preparation</span><h3>Normal lung sounds</h3><p>Vesicular and bronchial breath sounds.</p></div>
-  </div>
-</Base>
+<html><head><meta http-equiv="refresh" content={`0;url=${b}/`} /><link rel="canonical" href={`${b}/`} /></head><body></body></html>
