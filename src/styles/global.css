@@ -52,3 +52,8 @@ mark.bgred{background:rgba(255,107,122,.18)}mark.bggreen{background:rgba(74,222,
 .snd dt{color:#ffb300;font-weight:700}.snd dd{margin:0}
 .think{background:#0c0926;border-radius:10px;padding:12px 16px}
 .think span{color:#4f8dff;font-weight:700}.think strong{font-size:1.15rem}.think p{margin:6px 0 0;color:#b9b6e6}
+
+.heartrow{display:grid;grid-template-columns:1fr 220px;gap:18px;align-items:start}
+.chest{margin:0;text-align:center;font-size:13px;color:#b9b6e6}.chest svg{width:100%;background:#0c0926;border-radius:10px}
+.legend .s{color:#ffb300}.legend .d{color:#4f8dff}.legend .w{color:#e8e6ff}
+@media(max-width:720px){.heartrow{grid-template-columns:1fr}}
