@@ -4,16 +4,20 @@ interface Props {
   base: string;                                  // main volume url (CT) when no switcher
   overlay?: string;                              // label overlay url
   presets?: { name: string; min: number; max: number }[];
+  landmarks?: { name: string; vox: number[]; mm: number[]; level: number; note: string }[];
 }
-const { volumes = [], base, overlay = '', presets = [] } = Astro.props;
+const { volumes = [], base, overlay = '', presets = [], landmarks = [] } = Astro.props;
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
-const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/${v.url}` })), base: base ? `${b}/data/${base}` : '', overlay: overlay ? `${b}/data/${overlay}` : '', presets });
+const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/${v.url}` })), base: base ? `${b}/data/${base}` : '', overlay: overlay ? `${b}/data/${overlay}` : '', presets, landmarks });
 ---
 <div class="viewer" data-cfg={cfg}>
   <div class="bar" data-role="seq"></div>
   <div class="bar" data-role="presets"></div>
   <div class="bar" data-role="views"></div>
-  <div class="vw"><canvas></canvas></div>
+  {landmarks.length > 0 && <div class="bar levelbar"><span class="lbl">Level</span><span data-role="levels"></span></div>}
+  {landmarks.length > 0 && <div class="bar" data-role="marks"></div>}
+  <div class="vw"><div class="caption" data-role="cap" hidden></div><canvas></canvas></div>
+  {landmarks.length > 0 && <p class="note" data-role="info">Pick a structure to jump to it. The label shows on the image.</p>}
   <p class="note" data-role="loc">Scroll to change slice. Drag a slice to move the crosshair. Drag the 3D panel to rotate.</p>
 </div>
 <script>
@@ -42,6 +46,16 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
     if (cfg.overlay) { let on = true; const b = mk(q('views'), 'Tumour overlay: on', () => { on = !on; nv.setOpacity(1, on ? 0.5 : 0); b.textContent = 'Tumour overlay: ' + (on ? 'on' : 'off'); b.classList.toggle('on', on); }); b.classList.add('on'); }
     const T: [string, number][] = [['Axial', nv.sliceTypeAxial],['Coronal', nv.sliceTypeCoronal],['Sagittal', nv.sliceTypeSagittal],['3D', nv.sliceTypeRender],['All 4', nv.sliceTypeMultiplanar]];
     T.forEach(([n, t]) => mk(q('views'), n, () => nv.setSliceType(t)));
+    if (cfg.landmarks.length) {
+      let lvl = 1;
+      const cap = q('cap'), info = q('info');
+      const drawMarks = () => { q('marks').innerHTML = ''; cfg.landmarks.filter((m: any) => m.level <= lvl).forEach((m: any) => {
+        mk(q('marks'), m.name, () => { nv.scene.crosshairPos = nv.mm2frac(m.mm); nv.updateGLVolume(); cap.hidden = false; cap.textContent = m.name; info.textContent = m.name + ': ' + m.note; }); }); };
+      ['Foundation', 'Intermediate', 'Advanced'].forEach((n, i) => { const b = mk(q('levels'), n, () => { lvl = i + 1; setOn(q('levels'), b); drawMarks();
+        document.querySelectorAll<HTMLElement>('[data-level]').forEach(e => { e.hidden = Number(e.dataset.level) > lvl; }); }); if (i === 0) b.classList.add('on'); });
+      document.querySelectorAll<HTMLElement>('[data-level]').forEach(e => { e.hidden = Number(e.dataset.level) > 1; });
+      drawMarks();
+    }
     nv.onLocationChange = (d: any) => { q('loc').textContent = d.string; };
     // test hook: ?v=Coronal&p=Bone&s=T2
     const h = new URLSearchParams(location.hash.slice(1));
