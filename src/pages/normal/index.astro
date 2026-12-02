@@ -1,4 +1,11 @@
 ---
+import Base from '../../layouts/Base.astro';
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<html><head><meta http-equiv="refresh" content={`0;url=${b}/`} /><link rel="canonical" href={`${b}/`} /></head><body></body></html>
+<Base title="Normal" section="normal">
+  <section class="hero"><h1>Normal</h1>
+  <p class="lead">Learn what normal looks like before you look at disease. Each lesson uses a real normal case.</p></section>
+  <div class="grid">
+    <a class="card" href={`${b}/normal/ct/`}><span class="tag ok">live</span><span class="tag">pending review</span><h3>Normal CT of the abdomen</h3><p>Real portal venous CT. Anatomy, windows, HU values.</p></a>
+  </div>
+</Base>
