@@ -18,7 +18,7 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
   <div class="bar" data-role="views"></div>
   <div class="bar" data-role="zoom"></div>
   {landmarks.length > 0 && <div class="bar levelbar"><span class="lbl">Level</span><span data-role="levels"></span></div>}
-  <div class="vw"><canvas></canvas><svg class="ov" aria-hidden="true"></svg></div>
+  <div class="vw"><canvas aria-label="Interactive medical image viewer. Scroll to change slice."></canvas><svg class="ov" aria-hidden="true"></svg></div>
   {landmarks.length > 0 && <p class="note">Arrows on the image name each structure. They move with the slice, zoom and pan. Scroll through the slices to meet more structures.</p>}
   <p class="note" data-role="loc">Scroll to change slice. Drag a slice to move the crosshair. Drag the 3D panel to rotate.</p>
 </div>
