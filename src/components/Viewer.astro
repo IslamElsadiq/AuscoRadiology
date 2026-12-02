@@ -1,0 +1,52 @@
+---
+interface Props {
+  volumes?: { url: string; label?: string }[];   // switchable base volumes (MRI sequences)
+  base: string;                                  // main volume url (CT) when no switcher
+  overlay?: string;                              // label overlay url
+  presets?: { name: string; min: number; max: number }[];
+}
+const { volumes = [], base, overlay = '', presets = [] } = Astro.props;
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/${v.url}` })), base: base ? `${b}/data/${base}` : '', overlay: overlay ? `${b}/data/${overlay}` : '', presets });
+---
+<div class="viewer" data-cfg={cfg}>
+  <div class="bar" data-role="seq"></div>
+  <div class="bar" data-role="presets"></div>
+  <div class="bar" data-role="views"></div>
+  <div class="vw"><canvas></canvas></div>
+  <p class="note" data-role="loc">Scroll to change slice. Drag a slice to move the crosshair. Drag the 3D panel to rotate.</p>
+</div>
+<script>
+  import { Niivue, SHOW_RENDER } from '@niivue/niivue';
+  const root = document.querySelector<HTMLElement>('.viewer')!;
+  const cfg = JSON.parse(root.dataset.cfg!);
+  const q = (r: string) => root.querySelector<HTMLElement>(`[data-role=${r}]`)!;
+  const mk = (p: HTMLElement, t: string, f: (b: HTMLButtonElement) => void) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => f(b); p.appendChild(b); return b; };
+  const start = async () => {
+    const nv = new Niivue({ backColor: [0,0,0,1], crosshairColor: [1,0.2,0.2,1], multiplanarShowRender: SHOW_RENDER.ALWAYS, isRadiologicalConvention: true });
+    nv.attachToCanvas(root.querySelector('canvas')!);
+    const first = cfg.volumes.length ? cfg.volumes[0].url : cfg.base;
+    const vols: any[] = [{ url: first, colormap: 'gray' }];
+    if (cfg.presets.length) { vols[0].cal_min = cfg.presets[0].min; vols[0].cal_max = cfg.presets[0].max; }
+    if (cfg.overlay) vols.push({ url: cfg.overlay, colormap: 'red', opacity: 0.5, cal_min: 1.5, cal_max: 2 });
+    await nv.loadVolumes(vols);
+    nv.setMultiplanarLayout(2);
+    if (cfg.overlay) {
+      nv.addColormap('tumour', { R:[0,0,255], G:[0,0,0], B:[0,0,0], A:[0,0,255], I:[0,1,2] });
+      nv.volumes[1].colormap = 'tumour'; nv.updateGLVolume();
+    }
+    const setOn = (p: HTMLElement, b: HTMLElement) => { [...p.children].forEach(c => c.classList.remove('on')); b.classList.add('on'); };
+    cfg.volumes.forEach((v: any, i: number) => { const b = mk(q('seq'), v.label, async () => {
+      const pos = nv.scene.crosshairPos.slice(); await nv.loadVolumes([{ url: v.url, colormap: 'gray' }]); nv.scene.crosshairPos = pos; nv.updateGLVolume(); setOn(q('seq'), b); }); if (i === 0) b.classList.add('on'); });
+    cfg.presets.forEach((p: any, i: number) => { const b = mk(q('presets'), p.name, () => { nv.volumes[0].cal_min = p.min; nv.volumes[0].cal_max = p.max; nv.updateGLVolume(); setOn(q('presets'), b); }); if (i === 0) b.classList.add('on'); });
+    if (cfg.overlay) { let on = true; const b = mk(q('views'), 'Tumour overlay: on', () => { on = !on; nv.setOpacity(1, on ? 0.5 : 0); b.textContent = 'Tumour overlay: ' + (on ? 'on' : 'off'); b.classList.toggle('on', on); }); b.classList.add('on'); }
+    const T: [string, number][] = [['Axial', nv.sliceTypeAxial],['Coronal', nv.sliceTypeCoronal],['Sagittal', nv.sliceTypeSagittal],['3D', nv.sliceTypeRender],['All 4', nv.sliceTypeMultiplanar]];
+    T.forEach(([n, t]) => mk(q('views'), n, () => nv.setSliceType(t)));
+    nv.onLocationChange = (d: any) => { q('loc').textContent = d.string; };
+    // test hook: ?v=Coronal&p=Bone&s=T2
+    const h = new URLSearchParams(location.hash.slice(1));
+    for (const [,val] of h) { const bt = [...root.querySelectorAll('button')].find(x => x.textContent!.toLowerCase().startsWith(val.toLowerCase())); (bt as HTMLElement | undefined)?.click(); }
+  };
+  // load the viewer only when it scrolls into view
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); start(); } }, { rootMargin: '300px' }).observe(root);
+</script>
