@@ -34,7 +34,7 @@ const cfg = JSON.stringify({ data });
           <div>
             <div class="wavebox"><svg class="wave" viewBox="0 0 750 120" preserveAspectRatio="none"></svg></div>
             <div class="legend"><span class="s">Systole</span><span class="d">Diastole</span><span class="w">S1 and S2</span></div>
-            <audio controls preload="none" data-src={`${b}/data/heart_${c.id}.b64`}></audio>
+            <audio controls preload="none" aria-label={c.name} data-src={`${b}/data/heart_${c.id}.b64`}></audio>
           </div>
           <figure class="chest">
             <svg viewBox="0 0 240 180" role="img" aria-label={`Recorded at the ${pts[c.loc][2]} location`}>
