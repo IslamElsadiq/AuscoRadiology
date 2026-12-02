@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CT liver viewer | AuscoRadiology</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>CT of the liver with a tumour (real data)</h1><a href="index.html">Home</a><a href="mri.html">MRI viewer</a><a href="credits.html">Credits</a> <span class="tag">pending physician review</span></header>
+<main>
+<div class="bar" id="presets"></div>
+<div class="bar" id="views"></div>
+<div class="vw"><canvas id="gl"></canvas></div>
+<p class="note">Scroll to change slice. Drag in a slice to move the crosshair. Drag in the 3D panel to rotate. Slice views use radiological convention (patient's right on the left of the screen). Voxel values are real Hounsfield units (HU); the window sets which HU range is shown.</p>
+<p id="hu" class="note"></p>
+<div class="credit">Image: Medical Segmentation Decathlon, Task03 Liver (case liver_100), from IRCAD, resampled to 2 mm and cropped to the upper abdomen. Licence CC BY-SA 4.0, so this derived volume is also CC BY-SA 4.0. Tumour outline: expert segmentation from the same dataset. Details on the <a href="credits.html">credits page</a>.</div>
+</main>
+<script src="6-niivue.umd.js"></script>
+<script>
+const nv=new niivue.Niivue({backColor:[0,0,0,1],show3Dcrosshair:true,crosshairColor:[1,0.2,0.2,1],multiplanarShowRender:niivue.SHOW_RENDER.ALWAYS,isRadiologicalConvention:true});
+nv.attachTo('gl');
+const W={'Soft tissue (W400 L40)':[-160,240],'Lung (W1500 L-600)':[-1350,150],'Bone (W2000 L500)':[-500,1500],'Liver (W150 L70)':[-5,145]};
+let tumour=true;
+async function init(){
+ await nv.loadVolumes([{url:'12-liver_ct_2mm.nii.gz',colormap:'gray',cal_min:-160,cal_max:240},
+  {url:'7-liver_labels_2mm.nii.gz',colormap:'red',opacity:0.45,cal_min:0.5,cal_max:2}]);
+ nv.setMultiplanarLayout(2);
+ // label 1 liver, 2 tumour: show tumour only via custom colormap
+ nv.addColormap('lab',{R:[0,0,255],G:[0,0,0],B:[0,0,0],A:[0,0,255],I:[0,1,2]});
+ nv.volumes[1].colormap='lab'; nv.volumes[1].cal_min=1.5; nv.volumes[1].cal_max=2; nv.updateGLVolume();
+ const p=document.getElementById('presets');
+ Object.entries(W).forEach(([k,v],i)=>{const b=document.createElement('button');b.textContent=k;if(i==0)b.className='on';
+  b.onclick=()=>{nv.volumes[0].cal_min=v[0];nv.volumes[0].cal_max=v[1];nv.updateGLVolume();[...p.children].forEach(c=>c.className='');b.className='on'};p.appendChild(b)});
+ const vw=document.getElementById('views');
+ const tb=document.createElement('button');tb.textContent='Tumour overlay: on';tb.className='on';
+ tb.onclick=()=>{tumour=!tumour;nv.setOpacity(1,tumour?0.5:0);tb.textContent='Tumour overlay: '+(tumour?'on':'off');tb.className=tumour?'on':''};vw.appendChild(tb);
+ [['Axial',0],['Coronal',1],['Sagittal',2],['3D',4],['All 4',3]].forEach(([n,t])=>{const b=document.createElement('button');b.textContent=n;
+  b.onclick=()=>{nv.setSliceType(t==3?nv.sliceTypeMultiplanar:t==4?nv.sliceTypeRender:t==0?nv.sliceTypeAxial:t==1?nv.sliceTypeCoronal:nv.sliceTypeSagittal)};vw.appendChild(b)});
+ nv.onLocationChange=d=>{document.getElementById('hu').textContent=d.string};
+}
+init();
+
+(function(){const q=new URLSearchParams(location.hash.slice(1));
+ const go=()=>{ if(!nv.volumes.length){return setTimeout(go,500)}
+  const bs=[...document.querySelectorAll('button')];
+  for(const [k,v] of q){const b=bs.find(x=>x.textContent.toLowerCase().startsWith(v.toLowerCase())); if(b)b.click();}};
+ if(location.hash)setTimeout(go,3000);})();
+</script></body></html>
