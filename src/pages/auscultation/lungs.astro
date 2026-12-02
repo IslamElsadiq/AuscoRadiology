@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import data from '../../data_lung.json';
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+const cards = [
+  { id: 'normal', name: 'Normal breath sounds', timing: 'Soft and low pitched. Heard through inspiration and the first part of expiration.', where: 'Over most of the chest wall.', tell: 'No added sounds. Compare how loud and how long the two phases are.', think: 'Normal', hint: 'Use this recording as your baseline before you listen to the others.' },
+  { id: 'wheeze', name: 'Wheeze', timing: 'Continuous and musical. Mainly in expiration, sometimes in both phases.', where: 'Diffuse over both lungs.', tell: 'A high pitched whistling tone, not a pop or a snore.', think: 'Asthma, COPD', hint: 'Prolonged expiration. A silent chest in a severe attack is dangerous, not reassuring.' },
+  { id: 'rhonchi', name: 'Rhonchi', timing: 'Continuous, low pitched, snoring. Often in expiration.', where: 'Large airways, often both sides.', tell: 'Lower in pitch than a wheeze. May clear or change after a cough.', think: 'Chronic bronchitis, bronchiectasis', hint: 'Secretions in large airways.' },
+  { id: 'stridor', name: 'Stridor', timing: 'Harsh, high pitched, mainly in inspiration.', where: 'Loudest over the neck and upper airway.', tell: 'Heard without effort, louder over the neck than over the chest.', think: 'Upper airway obstruction', hint: 'This is an emergency sign. Think of foreign body, croup, epiglottitis and tumour.' },
+  { id: 'crackles', name: 'Crackles', timing: 'Short, explosive, non musical clicks. In the dataset they are labelled as discontinuous sounds.', where: 'Fine crackles are classically at the bases. Coarse crackles can be anywhere.', tell: 'Count them and note the phase. Fine crackles late in inspiration do not clear with a cough.', think: 'Pulmonary fibrosis, heart failure, pneumonia, bronchiectasis', hint: 'The dataset does not separate fine from coarse, so judge pitch and timing yourself.' },
+];
+const cfg = JSON.stringify({ data, base: b });
+---
+<Base title="Lung sounds" section="auscultation">
+  <section class="hero"><span class="tag">pending physician review</span><h1>Lung sounds</h1>
+  <p class="lead">Five real 15 second recordings from a digital stethoscope. The bar under each waveform shows <mark class="hl blue">inspiration</mark> and <mark class="hl green">expiration</mark>. Added sounds are marked in <mark class="hl red">red</mark>. Use headphones.</p></section>
+  <div class="lungs" data-cfg={cfg}>
+    {cards.map(c => (
+      <article class="snd" data-id={c.id}>
+        <h2>{c.name}</h2>
+        <div class="wavebox"><svg class="wave" viewBox="0 0 750 120" preserveAspectRatio="none"></svg></div>
+        <div class="legend"><span class="i">Inspiration</span><span class="e">Expiration</span><span class="a">Added sound</span></div>
+        <audio controls preload="none" src={`${b}/data/lung_${c.id}.mp3`}></audio>
+        <dl><dt>Timing</dt><dd>{c.timing}</dd><dt>Where</dt><dd>{c.where}</dd><dt>Tell it apart</dt><dd>{c.tell}</dd></dl>
+        <div class="think"><span>Think:</span> <strong>{c.think}</strong><p>{c.hint}</p></div>
+      </article>
+    ))}
+  </div>
+  <div class="credit">Recordings: HF_Lung_V1, Heroic-Faith Medical Science Co. Ltd. and the Taiwan Society of Emergency and Critical Care Medicine, CC BY 4.0. Hsu F-S et al., PLOS ONE 2021, <a href="https://doi.org/10.1371/journal.pone.0254134">doi:10.1371/journal.pone.0254134</a>. Clips shortened to 15 seconds and converted to MP3. Labels are from a single annotator and are not ground truth. <a href={`${b}/credits/`}>Credits</a></div>
+</Base>
+<script>
+  const root = document.querySelector<HTMLElement>('.lungs')!;
+  const cfg = JSON.parse(root.dataset.cfg!);
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (n: string, a: Record<string, string | number>) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, String(a[k])); return e; };
+  root.querySelectorAll<HTMLElement>('.snd').forEach(card => {
+    const d = cfg.data[card.dataset.id!]; const svg = card.querySelector('svg')!; const W = 750, dur = 15, x = (t: number) => (t / dur) * W;
+    d.events.forEach(([k, s, e]: [string, number, number]) => {
+      if (k === 'I') svg.appendChild(mk('rect', { x: x(s), y: 104, width: x(e) - x(s), height: 14, fill: '#4f8dff', opacity: 0.9 }));
+      else if (k === 'E') svg.appendChild(mk('rect', { x: x(s), y: 104, width: x(e) - x(s), height: 14, fill: '#3ecf8e', opacity: 0.9 }));
+      else svg.appendChild(mk('rect', { x: x(s), y: 0, width: Math.max(x(e) - x(s), 2), height: 100, fill: '#ff4d4d', opacity: 0.22 }));
+    });
+    const step = W / d.env.length; let p = 'M0 50';
+    d.env.forEach((v: number, i: number) => { p += ` L${(i * step).toFixed(1)} ${(50 - v * 48).toFixed(1)}`; });
+    for (let i = d.env.length - 1; i >= 0; i--) p += ` L${(i * step).toFixed(1)} ${(50 + d.env[i] * 48).toFixed(1)}`;
+    svg.appendChild(mk('path', { d: p + 'Z', fill: '#ffb300', opacity: 0.9 }));
+    const head = mk('line', { x1: 0, x2: 0, y1: 0, y2: 120, stroke: '#fff', 'stroke-width': 2 }); svg.appendChild(head);
+    const au = card.querySelector('audio')!;
+    au.addEventListener('timeupdate', () => { const px = x(au.currentTime); head.setAttribute('x1', String(px)); head.setAttribute('x2', String(px)); });
+    au.addEventListener('play', () => root.querySelectorAll('audio').forEach(o => { if (o !== au) o.pause(); }));
+  });
+</script>
