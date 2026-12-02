@@ -1,0 +1,25 @@
+---
+import '../styles/global.css';
+interface Props { title: string; section?: string; description?: string }
+const { title, section = '', description = 'Free educational radiology and auscultation, built from real data.' } = Astro.props;
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+const links = [['normal','Normal'],['lesions','Lesions'],['credits','Credits']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#07090c" />
+  <title>{title} | AuscoRadiology</title>
+</head>
+<body>
+  <nav><div class="wrap">
+    <a class="brand" href={`${b}/`}>AuscoRadiology</a>
+    {links.map(([k,l]) => <a href={`${b}/${k}/`} class={section===k?'cur':''}>{l}</a>)}
+  </div></nav>
+  <main class="wrap"><slot /></main>
+  <footer><div class="wrap">Free educational site. Real data only. Lessons are marked <span class="tag">pending physician review</span> until reviewed. Not for diagnosis. <a href={`${b}/credits/`}>Credits and licences</a></div></footer>
+</body>
+</html>
