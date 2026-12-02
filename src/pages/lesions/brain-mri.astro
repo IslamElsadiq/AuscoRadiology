@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Viewer from '../../components/Viewer.astro';
+const volumes = [
+  { label: 'T1', url: 'aligned_T1.nii.gz' },
+  { label: 'T1 + contrast', url: 'aligned_T1post.nii.gz' },
+  { label: 'T2', url: 'aligned_T2.nii.gz' },
+  { label: 'FLAIR', url: 'aligned_FLAIR.nii.gz' },
+];
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Brain lesion on MRI" section="lesions">
+  <section class="hero"><span class="tag">pending physician review</span><h1>Brain lesion on MRI</h1>
+  <p class="lead">One real case in four sequences. Switch sequence and the crosshair stays on the same spot.</p></section>
+  <Viewer base="" volumes={volumes} />
+  <div class="credit">Image: UPENN-GBM collection, case UPENN-GBM-00006, The Cancer Imaging Archive, CC BY 4.0. Bakas S. et al. (2021), <a href="https://doi.org/10.7937/tcia.709x-dn49">doi:10.7937/tcia.709x-dn49</a>. Converted to 1.5 mm, pixel data only, defaced. Data use is under the <a href="https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/">TCIA data usage policy</a>. <a href={`${b}/credits/`}>Credits</a></div>
+  <div class="prose">
+    <h2>How to look</h2>
+    <ul>
+      <li>Find the lesion on FLAIR (bright), then click the same spot on T1 (dark) and T2 (bright).</li>
+      <li>Compare T1 and T1 + contrast at the same spot for enhancement.</li>
+    </ul>
+    <p class="note">Sequences were placed in one grid from the scanner geometry only (no registration). FLAIR has 3 mm slices and looks coarse in some views. MRI intensities are arbitrary units. Draft lesson, to be expanded and checked before review.</p>
+  </div>
+</Base>
