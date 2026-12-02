@@ -12,7 +12,7 @@ const cfg = JSON.stringify({ env, base: b });
       <article class="snd" data-id={c.id}>
         <h3>{c.name}</h3>
         <div class="wavebox"><svg class="wave" viewBox="0 0 750 90" preserveAspectRatio="none"></svg></div>
-        <audio controls preload="none" data-src={`${b}/data/own_${c.id}.b64`}></audio>
+        <audio controls preload="none" aria-label={c.name} data-src={`${b}/data/own_${c.id}.b64`}></audio>
         <dl><dt>Timing</dt><dd>{c.timing}</dd><dt>Where</dt><dd>{c.where}</dd></dl>
         <div class="think"><span>Think:</span> <strong>{c.think}</strong></div>
       </article>
