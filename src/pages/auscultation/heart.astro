@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import data from '../../data_heart.json';
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+// map positions (x, y) on a front-view chest schematic. Patient's right is on the left of the screen.
+const pts = { AV: [96, 62, 'Aortic'], PV: [144, 62, 'Pulmonic'], TV: [140, 112, 'Tricuspid'], MV: [172, 134, 'Mitral'] };
+const names = { AV: '2nd right intercostal space, next to the sternum', PV: '2nd left intercostal space, next to the sternum', TV: '4th left intercostal space, lower left sternal border', MV: '5th left intercostal space, mid-clavicular line (apex)' };
+const cards = [
+  { id: 'normal', loc: 'PV', name: 'Normal heart sounds', rec: 'Murmur absent (dataset annotation)', timing: 'Two sounds per beat with silence between them: S1, then S2.', tell: 'Short systole and longer diastole at rest, both quiet. Learn the rhythm S1, S2, S1, S2 before you listen for anything extra.', think: 'Normal', hint: 'Find S1 and S2 first. Add systole and diastole only after that.' },
+  { id: 'midsystolic', loc: 'MV', name: 'Mid-systolic murmur, diamond shaped', rec: 'Dataset annotation: mid-systolic, diamond (crescendo then decrescendo), grade III/VI, harsh, most audible at the mitral location', timing: 'Starts after S1 and stops before S2. Louder in the middle of systole.', tell: 'There is a gap after S1 and before S2. That gap and the diamond shape separate it from a holosystolic murmur.', think: 'Flow murmur, outflow obstruction', hint: 'In children many such murmurs are innocent. A grade III murmur needs correlation with the clinical findings and often an echo.' },
+  { id: 'holosystolic', loc: 'MV', name: 'Holosystolic murmur, plateau', rec: 'Dataset annotation: holosystolic, plateau, grade III/VI, musical, most audible at the mitral location', timing: 'Runs from S1 right through to S2 at constant loudness.', tell: 'It hides S1 and S2 at the edges because it fills all of systole. Constant loudness is the plateau.', think: 'Mitral regurgitation, ventricular septal defect', hint: 'A holosystolic murmur is rarely innocent. Check where it radiates.' },
+  { id: 'earlysystolic', loc: 'PV', name: 'Early-systolic murmur, decrescendo', rec: 'Dataset annotation: early-systolic, decrescendo, grade II/VI, medium pitch, harsh, most audible at the pulmonic location', timing: 'Starts with S1 and fades away before mid-systole.', tell: 'Loudest at the start and gone before S2, so late systole is quiet.', think: 'Innocent flow murmur, small ventricular septal defect', hint: 'Short early murmurs are often benign, but the dataset labels come from a screening campaign, not a full work-up.' },
+  { id: 'diastolic', loc: 'PV', name: 'Early-diastolic murmur, decrescendo', rec: 'Dataset annotation: early-diastolic, decrescendo, grade I/IV, most audible at the pulmonic location', timing: 'Starts right after S2 and fades during diastole.', tell: 'It sits in the quiet period after S2. A diastolic murmur is never innocent, so it is the one to learn to hear.', think: 'Aortic or pulmonary regurgitation', hint: 'Diastolic murmurs are soft. Use the diaphragm, lean the patient forward, and listen in held expiration.' },
+];
+const cfg = JSON.stringify({ data });
+---
+<Base title="Heart sounds" section="auscultation">
+  <section class="hero"><span class="tag">pending physician review</span><h1>Heart sounds</h1>
+  <p class="lead">Five real recordings from children and adolescents. Find <mark class="hl yellow">S1</mark> and <mark class="hl blue">S2</mark> first. The amber band is <mark class="hl yellow">systole</mark> and the blue band is <mark class="hl blue">diastole</mark>. Use headphones.</p></section>
+  <div class="lungs" data-cfg={cfg}>
+    {cards.map(c => (
+      <article class="snd" data-id={c.id}>
+        <h2>{c.name}</h2>
+        <div class="heartrow">
+          <div>
+            <div class="wavebox"><svg class="wave" viewBox="0 0 750 120" preserveAspectRatio="none"></svg></div>
+            <div class="legend"><span class="s">Systole</span><span class="d">Diastole</span><span class="w">S1 and S2</span></div>
+            <audio controls preload="none" src={`${b}/data/heart_${c.id}.mp3`}></audio>
+          </div>
+          <figure class="chest">
+            <svg viewBox="0 0 240 180" role="img" aria-label={`Recorded at the ${pts[c.loc][2]} location`}>
+              <path d="M40 150 Q30 60 80 30 Q120 14 160 30 Q210 60 200 150 Z" fill="#241e66" stroke="#3a3390"/>
+              <rect x="114" y="28" width="12" height="110" rx="5" fill="#3a3390"/>
+              {[48,70,92,114].map(y => <path d={`M60 ${y+6} Q90 ${y-6} 114 ${y} M126 ${y} Q150 ${y-6} 190 ${y+8}`} stroke="#3a3390" fill="none"/>)}
+              {Object.entries(pts).map(([k, p]) => <g><circle cx={p[0]} cy={p[1]} r={k===c.loc?10:6} fill={k===c.loc?'#ff4d4d':'#5b54b8'}/><text x={p[0]} y={p[1]+(k===c.loc?24:18)} fill={k===c.loc?'#ffb300':'#9b97d8'} font-size="11" text-anchor="middle">{k}</text></g>)}
+              <text x="14" y="20" fill="#9b97d8" font-size="11">R</text><text x="218" y="20" fill="#9b97d8" font-size="11">L</text>
+            </svg>
+            <figcaption><strong>Recorded at {pts[c.loc][2]}</strong><br/>{names[c.loc]}</figcaption>
+          </figure>
+        </div>
+        <dl><dt>Dataset label</dt><dd>{c.rec}</dd><dt>Timing</dt><dd>{c.timing}</dd><dt>Tell it apart</dt><dd>{c.tell}</dd></dl>
+        <div class="think"><span>Think:</span> <strong>{c.think}</strong><p>{c.hint}</p></div>
+      </article>
+    ))}
+  </div>
+  <div class="credit">Recordings: CirCor DigiScope Phonocardiogram Dataset v1.0.3, PhysioNet. Open Data Commons Attribution License v1.0. Oliveira J, Renna F, Costa P, Nogueira M, Oliveira AC, Elola A, Ferreira C, Jorge A, Bahrami Rad A, Reyna M, Sameni R, Clifford G, Coimbra M. (2022). The CirCor DigiScope Phonocardiogram Dataset (version 1.0.3). PhysioNet. <a href="https://doi.org/10.13026/tshs-mw03">doi:10.13026/tshs-mw03</a>. Clips cut to 10 seconds and converted to MP3. <a href={`${b}/credits/`}>Credits</a></div>
+</Base>
+<script>
+  const root = document.querySelector<HTMLElement>('.lungs')!;
+  const cfg = JSON.parse(root.dataset.cfg!);
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (n: string, a: Record<string, string | number>) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, String(a[k])); return e; };
+  root.querySelectorAll<HTMLElement>('.snd').forEach(card => {
+    const d = cfg.data[card.dataset.id!]; const svg = card.querySelector('svg.wave')!; const W = 750, x = (t: number) => (t / d.dur) * W;
+    d.segs.forEach(([k, s, e]: [number, number, number]) => {
+      if (k === 2) svg.appendChild(mk('rect', { x: x(s), y: 0, width: x(e) - x(s), height: 120, fill: '#ffb300', opacity: 0.14 }));
+      if (k === 4) svg.appendChild(mk('rect', { x: x(s), y: 0, width: x(e) - x(s), height: 120, fill: '#4f8dff', opacity: 0.16 }));
+    });
+    const step = W / d.env.length; let p = 'M0 60';
+    d.env.forEach((v: number, i: number) => { p += ` L${(i * step).toFixed(1)} ${(60 - v * 56).toFixed(1)}`; });
+    for (let i = d.env.length - 1; i >= 0; i--) p += ` L${(i * step).toFixed(1)} ${(60 + d.env[i] * 56).toFixed(1)}`;
+    svg.appendChild(mk('path', { d: p + 'Z', fill: '#e8e6ff', opacity: 0.92 }));
+    d.segs.forEach(([k, s, e]: [number, number, number]) => { if (k === 1 || k === 3) svg.appendChild(mk('rect', { x: x(s), y: 112, width: Math.max(x(e) - x(s), 2), height: 8, fill: k === 1 ? '#ffb300' : '#4f8dff' })); });
+    const head = mk('line', { x1: 0, x2: 0, y1: 0, y2: 120, stroke: '#ff4d4d', 'stroke-width': 2 }); svg.appendChild(head);
+    const au = card.querySelector('audio')!;
+    au.addEventListener('timeupdate', () => { const px = x(au.currentTime); head.setAttribute('x1', String(px)); head.setAttribute('x2', String(px)); });
+    au.addEventListener('play', () => root.querySelectorAll('audio').forEach(o => { if (o !== au) o.pause(); }));
+  });
+</script>
