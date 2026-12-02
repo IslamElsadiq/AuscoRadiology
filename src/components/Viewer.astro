@@ -16,6 +16,7 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
   <div class="bar" data-role="seq"></div>
   <div class="bar" data-role="presets"></div>
   <div class="bar" data-role="views"></div>
+  <div class="bar" data-role="zoom"></div>
   {landmarks.length > 0 && <div class="bar levelbar"><span class="lbl">Level</span><span data-role="levels"></span></div>}
   <div class="vw"><canvas></canvas><svg class="ov" aria-hidden="true"></svg></div>
   {landmarks.length > 0 && <p class="note">Arrows on the image name each structure. They move with the slice, zoom and pan. Scroll through the slices to meet more structures.</p>}
@@ -47,6 +48,22 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
     if (cfg.overlay) { let on = true; const b = mk(q('views'), 'Tumour overlay: on', () => { on = !on; nv.setOpacity(1, on ? 0.5 : 0); b.textContent = 'Tumour overlay: ' + (on ? 'on' : 'off'); b.classList.toggle('on', on); }); b.classList.add('on'); }
     const T: [string, number][] = [['Axial', nv.sliceTypeAxial],['Coronal', nv.sliceTypeCoronal],['Sagittal', nv.sliceTypeSagittal],['3D', nv.sliceTypeRender],['All 4', nv.sliceTypeMultiplanar]];
     T.forEach(([n, t]) => mk(q('views'), n, () => nv.setSliceType(t)));
+    (window as any).__nv = nv;
+    const zoomTo = (f: (z: number) => number) => {
+      const z = Math.min(8, Math.max(1, f(nv.scene.pan2Dxyzmm[3])));
+      nv.scene.pan2Dxyzmm = [0, 0, 0, z]; nv.drawScene();
+      const c = nv.frac2mm(nv.scene.crosshairPos); const pan = [0, 0, 0];
+      (nv.screenSlices || []).forEach((t: any) => {
+        if (t.axCorSag > 2 || !t.fovMM) return;
+        const ax = [[0, 1], [0, 2], [1, 2]][t.axCorSag];
+        ax.forEach((a, i) => { pan[a] = z * ((t.leftTopMM[i] + t.fovMM[i] / 2) - c[a]); });
+      });
+      nv.scene.pan2Dxyzmm = [z > 1 ? pan[0] : 0, z > 1 ? pan[1] : 0, z > 1 ? pan[2] : 0, z]; nv.drawScene();
+    };
+    mk(q('zoom'), 'Zoom in', () => zoomTo(z => z * 1.4));
+    mk(q('zoom'), 'Zoom out', () => zoomTo(z => z / 1.4));
+    mk(q('zoom'), 'Reset view', () => { nv.scene.pan2Dxyzmm = [0, 0, 0, 1]; nv.drawScene(); });
+    const panBtn = mk(q('zoom'), 'Pan: off', () => { const on = !nv.opts.dragModePrimary; nv.opts.dragModePrimary = on; nv.opts.dragMode = on ? nv.dragModes.pan : nv.dragModes.contrast; panBtn.textContent = on ? 'Pan: on (drag the image)' : 'Pan: off'; panBtn.classList.toggle('on', on); });
     if (cfg.landmarks.length) {
       let lvl = 1;
       const cv = root.querySelector('canvas')!; const ov = root.querySelector('svg.ov')!;
