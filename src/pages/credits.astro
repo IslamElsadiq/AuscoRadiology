@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Credits and licences" section="credits">
+  <section class="hero"><h1>Credits and licences</h1><p class="lead">Only data with CC0, CC BY, CC BY-SA or public domain licences is used.</p></section>
+  <div class="prose">
+    <h2>Liver CT: Medical Segmentation Decathlon, Task03 Liver</h2>
+    <p>Case liver_100, images from IRCAD, labels by expert radiologists. Licence CC BY-SA 4.0 (<a href="https://creativecommons.org/licenses/by-sa/4.0/">text</a>). Source: <a href="http://medicaldecathlon.com/">medicaldecathlon.com</a> and the <a href="https://registry.opendata.aws/msd/">AWS Open Data registry</a>. Paper: Antonelli M. et al., The Medical Segmentation Decathlon, <a href="https://arxiv.org/abs/1902.09063">arXiv:1902.09063</a>. Changes: resampled from 0.7 mm to 2 mm, cropped to the upper abdomen, converted to int16. Derived files are shared under CC BY-SA 4.0.</p>
+    <h2>Brain MRI: TCIA UPENN-GBM</h2>
+    <p>Case UPENN-GBM-00006. Licence CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">text</a>). Collection: <a href="https://www.cancerimagingarchive.net/collection/upenn-gbm/">cancerimagingarchive.net/collection/upenn-gbm</a>.</p>
+    <p>Citation: Bakas, S., Sako, C., Akbari, H., Bilello, M., Sotiras, A., Shukla, G., Rudie, J. D., et al. (2021). Multi-parametric magnetic resonance imaging (mpMRI) scans for de novo Glioblastoma (GBM) patients from the University of Pennsylvania Health System (UPENN-GBM) [Dataset]. The Cancer Imaging Archive. <a href="https://doi.org/10.7937/tcia.709x-dn49">https://doi.org/10.7937/tcia.709x-dn49</a></p>
+    <p>Publication: Bakas S. et al., The University of Pennsylvania glioblastoma (UPenn-GBM) cohort, Scientific Data 2022, <a href="https://www.nature.com/articles/s41597-022-01560-7">link</a>. Platform: Clark K. et al., The Cancer Imaging Archive (TCIA), J Digit Imaging 2013.</p>
+    <p>Changes: DICOM converted to NIfTI, four sequences resampled into one 1.5 mm grid, pixel data only. Used under the <a href="https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/">TCIA data usage policy</a>; anyone reusing the data must follow it as well. No attempt may be made to identify any person.</p>
+    <h2>Software</h2>
+    <p><a href="https://github.com/niivue/niivue">NiiVue</a> (BSD-2-Clause), <a href="https://astro.build">Astro</a> (MIT).</p>
+  </div>
+</Base>
