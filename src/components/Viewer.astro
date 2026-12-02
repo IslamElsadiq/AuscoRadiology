@@ -45,7 +45,7 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
     nv.onLocationChange = (d: any) => { q('loc').textContent = d.string; };
     // test hook: ?v=Coronal&p=Bone&s=T2
     const h = new URLSearchParams(location.hash.slice(1));
-    for (const [,val] of h) { const bt = [...root.querySelectorAll('button')].find(x => x.textContent!.toLowerCase().startsWith(val.toLowerCase())); (bt as HTMLElement | undefined)?.click(); }
+    for (const [k, v] of h) { const val = v || k; const bt = [...root.querySelectorAll('button')].find(x => x.textContent!.toLowerCase().startsWith(val.toLowerCase())); (bt as HTMLElement | undefined)?.click(); }
   };
   // load the viewer only when it scrolls into view
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); start(); } }, { rootMargin: '300px' }).observe(root);
