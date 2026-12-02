@@ -1,5 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
+import OwnSounds from '../../components/OwnSounds.astro';
+const ownItems = [
+ { id: 'heart_as', name: 'Aortic stenosis', timing: 'Crescendo decrescendo systolic murmur, after S1 and before S2.', where: 'Aortic area: 2nd right intercostal space at the sternal border. Radiates to the carotids.', think: 'Calcific aortic valve, bicuspid valve' },
+ { id: 'heart_ar', name: 'Aortic regurgitation', timing: 'Early diastolic, soft and blowing, decrescendo.', where: 'Left sternal border. Sit the patient forward, in held expiration.', think: 'Aortic root dilation, endocarditis' },
+ { id: 'heart_ms', name: 'Mitral stenosis', timing: 'Opening snap after S2, then a low diastolic rumble.', where: 'Apex: 5th intercostal space, mid clavicular line. Use the bell, patient on the left side.', think: 'Rheumatic heart disease' },
+ { id: 'heart_mr', name: 'Mitral regurgitation', timing: 'Holosystolic, blowing, from S1 to S2.', where: 'Apex. Radiates to the axilla.', think: 'Prolapse, ischemic papillary muscle, rheumatic disease' },
+ { id: 'heart_mvp', name: 'Mitral valve prolapse', timing: 'Mid systolic click, then a late systolic murmur.', where: 'Apex.', think: 'Myxomatous mitral valve' },
+ { id: 'heart_pda', name: 'Patent ductus arteriosus', timing: 'Continuous machine like murmur through S2.', where: 'Left infraclavicular area, just below the left clavicle.', think: 'Persistent ductus arteriosus' }
+];
 import data from '../../data_heart.json';
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 // map positions (x, y) on a front-view chest schematic. Patient's right is on the left of the screen.
@@ -43,6 +52,7 @@ const cfg = JSON.stringify({ data });
       </article>
     ))}
   </div>
+  <OwnSounds items={ownItems} kind="heart" />
   <div class="credit">Recordings: CirCor DigiScope Phonocardiogram Dataset v1.0.3, PhysioNet. Open Data Commons Attribution License v1.0. Oliveira J, Renna F, Costa P, Nogueira M, Oliveira AC, Elola A, Ferreira C, Jorge A, Bahrami Rad A, Reyna M, Sameni R, Clifford G, Coimbra M. (2022). The CirCor DigiScope Phonocardiogram Dataset (version 1.0.3). PhysioNet. <a href="https://doi.org/10.13026/tshs-mw03">doi:10.13026/tshs-mw03</a>. Clips cut to 10 seconds and converted to MP3. <a href={`${b}/credits/`}>Credits</a></div>
 </Base>
 <script>
