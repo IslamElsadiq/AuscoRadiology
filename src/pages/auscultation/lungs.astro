@@ -1,5 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
+import OwnSounds from '../../components/OwnSounds.astro';
+const ownItems = [
+ { id: 'lung_wheeze', name: 'Wheeze', timing: 'Continuous and musical. Mainly in expiration.', where: 'Diffuse over both lungs.', think: 'Asthma, COPD' },
+ { id: 'lung_rhonchi', name: 'Rhonchi', timing: 'Continuous, low pitched, snoring. May change after a cough.', where: 'Large airways, often both sides.', think: 'Chronic bronchitis, secretions' },
+ { id: 'lung_stridor', name: 'Stridor', timing: 'High pitched and harsh. Loudest in inspiration.', where: 'Loudest at the neck.', think: 'Croup, epiglottitis, foreign body' },
+ { id: 'lung_fine', name: 'Fine crackles', timing: 'Late inspiratory, velcro like.', where: 'Lung bases. They do not clear with a cough.', think: 'Pulmonary fibrosis, heart failure' },
+ { id: 'lung_coarse', name: 'Coarse crackles', timing: 'Loud and low pitched. In both phases.', where: 'Anywhere, often with secretions.', think: 'Pneumonia, bronchiectasis' },
+ { id: 'lung_rub', name: 'Pleural friction rub', timing: 'Creaky and leathery. In inspiration and expiration.', where: 'Over the inflamed pleura, often lateral.', think: 'Pleuritis, pulmonary embolism' }
+];
 import data from '../../data_lung.json';
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 const cards = [
@@ -26,6 +35,7 @@ const cfg = JSON.stringify({ data, base: b });
       </article>
     ))}
   </div>
+  <OwnSounds items={ownItems} kind="lung" />
   <div class="credit">Recordings: HF_Lung_V1, Heroic-Faith Medical Science Co. Ltd. and the Taiwan Society of Emergency and Critical Care Medicine, CC BY 4.0. Hsu F-S et al., PLOS ONE 2021, <a href="https://doi.org/10.1371/journal.pone.0254134">doi:10.1371/journal.pone.0254134</a>. Clips shortened to 15 seconds and converted to MP3. Labels are from a single annotator and are not ground truth. <a href={`${b}/credits/`}>Credits</a></div>
 </Base>
 <script>
