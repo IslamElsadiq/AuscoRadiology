@@ -8,11 +8,22 @@ const presets = [
   { name: 'Lung (W1500 L-600)', min: -1350, max: 150 },
   { name: 'Bone (W2000 L500)', min: -500, max: 1500 },
 ];
+const landmarks = [
+  { name: 'Liver', vox: [80,145,60], mm: [-160.0, 290.0, 120.0], level: 1, note: 'The largest solid organ, on the patient right (screen left). In portal venous phase it is fairly uniform with bright vessels inside.' },
+  { name: 'Spleen', vox: [172,115,60], mm: [-344.0, 230.0, 120.0], level: 1, note: 'On the patient left (screen right), behind the stomach. Compare its density with the liver.' },
+  { name: 'Right kidney', vox: [78,100,45], mm: [-156.0, 200.0, 90.0], level: 1, note: 'Retroperitoneal, beside the spine. Cortex is brighter than the medullary pyramids at this phase.' },
+  { name: 'Left kidney', vox: [172,105,45], mm: [-344.0, 210.0, 90.0], level: 1, note: 'Usually sits slightly higher than the right. Check both sides for symmetry.' },
+  { name: 'Aorta', vox: [122,121,60], mm: [-244.0, 242.0, 120.0], level: 1, note: 'Round bright vessel in front of the vertebral body, slightly to the patient left.' },
+  { name: 'Vertebral body', vox: [120,100,60], mm: [-240.0, 200.0, 120.0], level: 1, note: 'Dense trabecular bone. Switch to the bone window to see the cortex.' },
+  { name: 'Stomach', vox: [160,140,60], mm: [-320.0, 280.0, 120.0], level: 1, note: 'On the patient left. Here it holds bright oral contrast with a pocket of gas in front.' },
+  { name: 'Spinal canal', vox: [122,90,60], mm: [-244.0, 180.0, 120.0], level: 2, note: 'Behind the vertebral body. The cord is soft tissue density and is not well separated from CSF on CT.' },
+  { name: 'Rib', vox: [42,108,60], mm: [-84.0, 216.0, 120.0], level: 2, note: 'Bright oval of cortical bone in the chest wall. Count ribs on the bone window.' },
+];
 ---
 <Base title="Normal CT of the abdomen" section="normal">
   <section class="hero"><span class="tag">pending physician review</span><h1>Normal CT of the abdomen</h1>
   <p class="lead">A real portal venous abdominal CT without major abdominal disease. Find each organ, then change the window to see why windows matter.</p></section>
-  <Viewer base="normal_ct_2mm.nii.gz" presets={presets} />
+  <Viewer base="normal_ct_2mm.nii.gz" presets={presets} landmarks={landmarks} />
   <div class="credit">Image: Pancreas-CT, case PANCREAS_0002, The Cancer Imaging Archive, CC BY 3.0. Roth HR, Farag A, Turkbey EB, Lu L, Liu J, Summers RM (2016). Data From Pancreas-CT. <a href="https://doi.org/10.7937/K9/TCIA.2016.tNB1kqBU">doi:10.7937/K9/TCIA.2016.tNB1kqBU</a>. Resampled to 2 mm, pixel data only. Used under the <a href="https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/">TCIA data usage policy</a>. <a href={`${b}/credits/`}>Credits</a></div>
   <div class="prose">
     <h2>What this scan is</h2>
@@ -30,6 +41,15 @@ const presets = [
     <p>Click the same spot, for example the liver, in the soft tissue window and in the liver window. The HU readout under the viewer <mark class="hl green">does not change</mark>. <mark class="hl red">Only the display does.</mark></p>
     <h2>Step 3. Typical HU values to remember</h2>
     <p><mark class="hl blue">Air about -1000</mark>, <mark class="hl yellow">fat about -100 to -50</mark>, <mark class="hl blue">water 0</mark>, unenhanced soft tissue about 20 to 70, <mark class="hl red">dense cortical bone above 700</mark>. After contrast, vessels and enhancing organs are brighter. These are textbook ranges and they vary by scanner, patient and timing. Check them yourself with the crosshair on fat, muscle, liver, aorta and spine in this case.</p>
+    <div class="adv" data-level="2"><h2>Intermediate: read it in the same order every time</h2>
+    <p>Use one fixed search pattern so you do not stop at the first finding: lung bases, liver, gallbladder, pancreas, spleen, adrenals, kidneys, bowel, vessels, nodes, bones, soft tissues. Scroll the whole stack once for each organ group. Compare right with left for the kidneys, the ribs and the psoas muscles.</p>
+    <p>This scan is in the portal venous phase. Expect <mark class="hl red">bright portal and hepatic veins</mark>, a bright aorta, and kidneys whose cortex is still brighter than the medulla. A different phase changes what looks normal.</p></div>
+    <div class="adv" data-level="3"><h2>Advanced: measure, then doubt the number</h2>
+    <p>Exercise: place the crosshair on the liver, spleen, aorta, a back muscle and subcutaneous fat. Write down the HU for each. Move the crosshair a few voxels and repeat. If the value jumps, you were near an edge or a vessel. This is <mark class="hl yellow">partial volume</mark>.</p>
+    <ul><li>Measure inside the structure and away from its edge, on at least a small area, not on one voxel.</li>
+    <li>Dense oral contrast or bone can cause streaks near it that shift HU values (<mark class="hl blue">beam hardening</mark>).</li>
+    <li>A value is only meaningful with its phase. The same liver reads differently before and after contrast.</li>
+    <li>This volume was resampled to 2 mm, so thin structures are blurred compared with the original scan.</li></ul></div>
     <p class="note">Draft lesson. The organ-by-organ walkthrough, normal sizes and common variants will be added and checked against sources before review.</p>
   </div>
 </Base>
