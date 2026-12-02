@@ -103,6 +103,7 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
     nv.onLocationChange = (d: any) => { q('loc').textContent = d.string; };
     // test hook: ?v=Coronal&p=Bone&s=T2
     const h = new URLSearchParams(location.hash.slice(1));
+    if (innerWidth < 720 && !location.hash) ([...root.querySelectorAll('button')].find(x => x.textContent === 'Axial') as HTMLElement | undefined)?.click();
     for (const [k, v] of h) { const val = v || k; const bt = [...root.querySelectorAll('button')].find(x => x.textContent!.toLowerCase().startsWith(val.toLowerCase())); (bt as HTMLElement | undefined)?.click(); }
   };
   // load the viewer only when it scrolls into view
