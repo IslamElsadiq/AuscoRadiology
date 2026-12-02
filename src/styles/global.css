@@ -33,3 +33,10 @@ mark.hl{background:none;font-weight:600;padding:0 2px;border-radius:3px}
 mark.red{color:#ff6b7a}mark.green{color:#4ade80}mark.blue{color:#6db3ff}mark.yellow{color:#ffd24a}
 mark.bgred{background:rgba(255,107,122,.18)}mark.bggreen{background:rgba(74,222,128,.16)}mark.bgblue{background:rgba(109,179,255,.16)}mark.bgyellow{background:rgba(255,210,74,.18)}
 .credit{background:var(--panel)}
+
+.vw{position:relative}
+.caption{position:absolute;top:10px;left:12px;z-index:2;background:#ffb300;color:#120e33;font-weight:700;padding:6px 14px;border-radius:8px;font-size:1.05rem;pointer-events:none}
+.levelbar{align-items:center;gap:10px}.levelbar .lbl{color:#ffb300;font-weight:700}
+.levelbar span[data-role=levels]{display:flex;gap:8px;flex-wrap:wrap}
+[data-level][hidden]{display:none}
+.adv{border-left:4px solid #ffb300;padding-left:16px;margin:18px 0}
