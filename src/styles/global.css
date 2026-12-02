@@ -63,3 +63,5 @@ mark.bgred{background:rgba(255,107,122,.18)}mark.bggreen{background:rgba(74,222,
 .snd h3{margin:0 0 12px;font-size:20px}
 .ownGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:0 18px}
 .own{margin-top:36px}
+
+@media(max-width:720px){nav .wrap{gap:14px;font-size:14px}nav .brand{font-size:14px}nav .wrap::-webkit-scrollbar{display:none}}
