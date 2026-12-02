@@ -3,7 +3,7 @@ import '../styles/global.css';
 interface Props { title: string; section?: string; description?: string }
 const { title, section = '', description = 'Free educational radiology and auscultation, built from real data.' } = Astro.props;
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
-const links = [['normal','Normal'],['lesions','Lesions'],['credits','Credits']];
+const links = [['normal','Normal'],['lesions','Lesions'],['auscultation','Auscultation'],['credits','Credits']];
 ---
 <!doctype html>
 <html lang="en">
