@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Viewer from '../../components/Viewer.astro';
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+const volumes = [
+  { label: 'T1', url: 'normal_T1.nii.gz' },
+  { label: 'T2', url: 'normal_T2.nii.gz' },
+  { label: 'FLAIR', url: 'normal_FLAIR.nii.gz' },
+];
+---
+<Base title="Normal brain MRI" section="normal">
+  <section class="hero"><span class="tag">pending physician review</span><h1>Normal brain MRI: T1, T2 and FLAIR</h1>
+  <p class="lead">One healthy adult volunteer scanned at 3 tesla, three sequences in the same position. Switch sequence and look at the same structure each time.</p></section>
+  <Viewer base="" volumes={volumes} />
+  <div class="credit">Image: NIMH Healthy Research Volunteer Dataset, OpenNeuro ds005752, participant ON00400. CC0 (public domain dedication). Nugent AC et al. (2022), Scientific Data 9:518, <a href="https://doi.org/10.1038/s41597-022-01623-9">doi:10.1038/s41597-022-01623-9</a>. Resampled to 1.5 mm, pixel data only. <a href={`${b}/credits/`}>Credits</a></div>
+  <div class="prose">
+    <h2>What this scan is</h2>
+    <p>Three 3D sequences from one GE 3 T scanner session: a T1-weighted MP-RAGE, a T2-weighted CUBE and a CUBE FLAIR, all 1 mm isotropic in the source. The volunteer was screened as healthy by the study. The three volumes share one scanner position, so the same voxel is the same anatomy in each. I placed all three on one grid without registration.</p>
+    <h2>Step 1. Find the same place in all three</h2>
+    <p>Click the lateral ventricles in the axial view, then switch between T1, T2 and FLAIR. The crosshair stays. Watch what changes and what does not.</p>
+    <h2>Step 2. What each sequence is for</h2>
+    <ul>
+      <li>T1: good anatomy. Grey matter is darker than white matter. CSF is dark. Fat is bright.</li>
+      <li>T2: fluid is bright. CSF in the ventricles and sulci is white. Grey matter is brighter than white matter.</li>
+      <li>FLAIR: T2 contrast with the CSF signal suppressed, so normal CSF is dark and disease near CSF is easier to see.</li>
+    </ul>
+    <p>In this normal case, check on each sequence: the ventricles, the sulci, the grey-white boundary, the corpus callosum on the sagittal view, the cerebellum and the brainstem.</p>
+    <p class="note">MRI intensities are arbitrary units, not HU. The lesion lessons use the same sequences, so compare them with this page. Draft lesson, to be expanded and checked against sources before review.</p>
+  </div>
+</Base>
