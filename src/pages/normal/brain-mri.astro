@@ -23,7 +23,7 @@ const landmarks = [
 <Base title="Normal brain MRI" section="normal">
   <section class="hero"><span class="tag">pending physician review</span><h1>Normal brain MRI: T1, T2 and FLAIR</h1>
   <p class="lead">One healthy adult volunteer scanned at 3 tesla, three sequences in the same position. Switch sequence and look at the same structure each time.</p></section>
-  <Viewer base="" volumes={volumes} landmarks={landmarks} />
+  <Viewer base="" volumes={volumes} landmarks={landmarks} tol={7} start={[3, 30, 30]} />
   <div class="credit">Image: NIMH Healthy Research Volunteer Dataset, OpenNeuro ds005752, participant ON00400. CC0 (public domain dedication). Nugent AC et al. (2022), Scientific Data 9:518, <a href="https://doi.org/10.1038/s41597-022-01623-9">doi:10.1038/s41597-022-01623-9</a>. Resampled to 1.5 mm, pixel data only. <a href={`${b}/credits/`}>Credits</a></div>
   <div class="prose">
     <h2>What this scan is</h2>
