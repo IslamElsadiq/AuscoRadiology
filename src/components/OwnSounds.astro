@@ -1,0 +1,39 @@
+---
+import env from '../data_own.json';
+const { items, kind } = Astro.props;
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+const cfg = JSON.stringify({ env, base: b });
+---
+<section class="own" data-cfg={cfg}>
+  <h2>{kind === 'lung' ? 'More lung sounds' : 'More heart sounds and murmurs'}</h2>
+  <p class="lead">Recordings by the author (Synapse QBank / Islam Elsadiq), trimmed and level matched. Each card says when the sound happens and where to listen.</p>
+  <div class="ownGrid">
+    {items.map((c: any) => (
+      <article class="snd" data-id={c.id}>
+        <h3>{c.name}</h3>
+        <div class="wavebox"><svg class="wave" viewBox="0 0 750 90" preserveAspectRatio="none"></svg></div>
+        <audio controls preload="none" data-src={`${b}/data/own_${c.id}.b64`}></audio>
+        <dl><dt>Timing</dt><dd>{c.timing}</dd><dt>Where</dt><dd>{c.where}</dd></dl>
+        <div class="think"><span>Think:</span> <strong>{c.think}</strong></div>
+      </article>
+    ))}
+  </div>
+  <div class="credit">Recordings: Synapse QBank / Islam Elsadiq, used with the author's permission. <a href={`${b}/credits/`}>Credits</a></div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('.own')!;
+  const cfg = JSON.parse(root.dataset.cfg!);
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (n: string, a: Record<string, string | number>) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, String(a[k])); return e; };
+  root.querySelectorAll<HTMLElement>('.snd').forEach(card => {
+    const d = cfg.env[card.dataset.id!]; const svg = card.querySelector('svg')!; const W = 750, step = W / d.env.length;
+    let p = 'M0 45'; d.env.forEach((v: number, i: number) => { p += ` L${(i * step).toFixed(1)} ${(45 - v * 42).toFixed(1)}`; });
+    for (let i = d.env.length - 1; i >= 0; i--) p += ` L${(i * step).toFixed(1)} ${(45 + d.env[i] * 42).toFixed(1)}`;
+    svg.appendChild(mk('path', { d: p + 'Z', fill: '#ffb300', opacity: 0.9 }));
+    const head = mk('line', { x1: 0, x2: 0, y1: 0, y2: 90, stroke: '#fff', 'stroke-width': 2 }); svg.appendChild(head);
+    const au = card.querySelector('audio')!;
+    au.addEventListener('timeupdate', () => { const px = (au.currentTime / d.dur) * W; head.setAttribute('x1', String(px)); head.setAttribute('x2', String(px)); });
+    au.addEventListener('play', () => root.querySelectorAll('audio').forEach(o => { if (o !== au) o.pause(); }));
+    fetch(au.dataset.src!).then(r => r.text()).then(t => { const bin = atob(t.trim()); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); au.src = URL.createObjectURL(new Blob([u], { type: 'audio/mpeg' })); });
+  });
+</script>
