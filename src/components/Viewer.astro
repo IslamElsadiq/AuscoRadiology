@@ -5,19 +5,20 @@ interface Props {
   overlay?: string;                              // label overlay url
   presets?: { name: string; min: number; max: number }[];
   landmarks?: { name: string; vox: number[]; mm: number[]; level: number; note: string }[];
+  tol?: number;
+  start?: number[];
 }
-const { volumes = [], base, overlay = '', presets = [], landmarks = [] } = Astro.props;
+const { volumes = [], base, overlay = '', presets = [], landmarks = [], tol = 16, start = [] } = Astro.props;
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
-const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/${v.url}` })), base: base ? `${b}/data/${base}` : '', overlay: overlay ? `${b}/data/${overlay}` : '', presets, landmarks });
+const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/${v.url}` })), base: base ? `${b}/data/${base}` : '', overlay: overlay ? `${b}/data/${overlay}` : '', presets, landmarks, tol, start });
 ---
 <div class="viewer" data-cfg={cfg}>
   <div class="bar" data-role="seq"></div>
   <div class="bar" data-role="presets"></div>
   <div class="bar" data-role="views"></div>
   {landmarks.length > 0 && <div class="bar levelbar"><span class="lbl">Level</span><span data-role="levels"></span></div>}
-  {landmarks.length > 0 && <div class="bar" data-role="marks"></div>}
-  <div class="vw"><div class="caption" data-role="cap" hidden></div><canvas></canvas></div>
-  {landmarks.length > 0 && <p class="note" data-role="info">Pick a structure to jump to it. The label shows on the image.</p>}
+  <div class="vw"><canvas></canvas><svg class="ov" aria-hidden="true"></svg></div>
+  {landmarks.length > 0 && <p class="note">Arrows on the image name each structure. They move with the slice, zoom and pan. Scroll through the slices to meet more structures.</p>}
   <p class="note" data-role="loc">Scroll to change slice. Drag a slice to move the crosshair. Drag the 3D panel to rotate.</p>
 </div>
 <script>
@@ -48,13 +49,56 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
     T.forEach(([n, t]) => mk(q('views'), n, () => nv.setSliceType(t)));
     if (cfg.landmarks.length) {
       let lvl = 1;
-      const cap = q('cap'), info = q('info');
-      const drawMarks = () => { q('marks').innerHTML = ''; cfg.landmarks.filter((m: any) => m.level <= lvl).forEach((m: any) => {
-        mk(q('marks'), m.name, () => { nv.scene.crosshairPos = nv.mm2frac(m.mm); nv.updateGLVolume(); cap.hidden = false; cap.textContent = m.name; info.textContent = m.name + ': ' + m.note; }); }); };
-      ['Foundation', 'Intermediate', 'Advanced'].forEach((n, i) => { const b = mk(q('levels'), n, () => { lvl = i + 1; setOn(q('levels'), b); drawMarks();
+      const cv = root.querySelector('canvas')!; const ov = root.querySelector('svg.ov')!;
+      const NS = 'http://www.w3.org/2000/svg';
+      const el = (n: string, a: Record<string, string | number>) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, String(a[k])); return e; };
+      if (cfg.start.length) { nv.scene.crosshairPos = nv.mm2frac(cfg.start); nv.updateGLVolume(); }
+      let last = '';
+      const draw = () => {
+        const W = cv.clientWidth, H = cv.clientHeight; if (!W) return;
+        const cp = nv.scene.crosshairPos;
+        const sig = [cp.join(','), lvl, W, H, JSON.stringify((nv.screenSlices || []).map((t: any) => [t.leftTopWidthHeight, t.leftTopMM, t.fovMM]))].join('|');
+        if (sig === last) return; last = sig;
+        ov.setAttribute('viewBox', `0 0 ${W} ${H}`); ov.innerHTML = '';
+        const sx = W / cv.width, sy = H / cv.height;
+        const c = nv.frac2mm(cp);
+        const items: Record<number, any[]> = {}; const tiles: Record<number, any> = {};
+        cfg.landmarks.filter((m: any) => m.level <= lvl).forEach((m: any) => {
+          (nv.screenSlices || []).forEach((tile: any, ti: number) => {
+            const code = tile.axCorSag; if (code > 2 || !tile.fovMM) return;
+            const ax = [2, 1, 0][code];
+            if (Math.abs(c[ax] - m.mm[ax]) > cfg.tol) return;
+            let p = [m.mm[0], m.mm[1], m.mm[2]]; if (code === 1) p = [p[0], p[2], p[1]]; if (code === 2) p = [p[1], p[2], p[0]];
+            const fx = (p[0] - tile.leftTopMM[0]) / tile.fovMM[0], fy = (p[1] - tile.leftTopMM[1]) / tile.fovMM[1];
+            if (fx < 0 || fx > 1 || fy < 0 || fy > 1) return;
+            const l = tile.leftTopWidthHeight.slice(); let fxs = fx; if (l[2] < 0) { l[0] += l[2]; l[2] = -l[2]; fxs = 1 - fx; }
+            (items[ti] = items[ti] || []).push({ name: m.name, x: (l[0] + fxs * l[2]) * sx, y: (l[1] + (1 - fy) * l[3]) * sy });
+            tiles[ti] = l;
+          });
+        });
+        Object.keys(items).forEach(key => {
+          const l = tiles[Number(key)]; const cx = (l[0] + l[2] / 2) * sx; const L = items[Number(key)];
+          [true, false].forEach(left => {
+            const side = L.filter((i: any) => (i.x < cx) === left).sort((a: any, b: any) => a.y - b.y);
+            let prev = l[1] * sy - 6;
+            side.forEach((i: any) => {
+              const tw = i.name.length * 7.4 + 14; const ly = Math.max(prev + 24, i.y - 10); prev = ly;
+              const lx = left ? l[0] * sx + 6 : (l[0] + l[2]) * sx - 6 - tw;
+              const ex = left ? lx + tw : lx;
+              const g = el('g', {});
+              g.appendChild(el('line', { x1: ex, y1: ly + 10, x2: i.x, y2: i.y, stroke: '#ffb300', 'stroke-width': 1.5 }));
+              g.appendChild(el('circle', { cx: i.x, cy: i.y, r: 4, fill: '#ffb300', stroke: '#120e33', 'stroke-width': 1 }));
+              g.appendChild(el('rect', { x: lx, y: ly - 1, width: tw, height: 21, rx: 5, fill: '#120e33', stroke: '#ffb300', opacity: 0.93 }));
+              const tx = el('text', { x: lx + 7, y: ly + 14, fill: '#fff', 'font-size': 13, 'font-weight': 600 }); tx.textContent = i.name; g.appendChild(tx);
+              ov.appendChild(g);
+            });
+          });
+        });
+      };
+      const loop = () => { draw(); requestAnimationFrame(loop); }; loop();
+      ['Foundation', 'Intermediate', 'Advanced'].forEach((n, i) => { const b = mk(q('levels'), n, () => { lvl = i + 1; setOn(q('levels'), b); last = '';
         document.querySelectorAll<HTMLElement>('[data-level]').forEach(e => { e.hidden = Number(e.dataset.level) > lvl; }); }); if (i === 0) b.classList.add('on'); });
       document.querySelectorAll<HTMLElement>('[data-level]').forEach(e => { e.hidden = Number(e.dataset.level) > 1; });
-      drawMarks();
     }
     nv.onLocationChange = (d: any) => { q('loc').textContent = d.string; };
     // test hook: ?v=Coronal&p=Bone&s=T2
