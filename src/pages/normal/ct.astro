@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import Viewer from '../../components/Viewer.astro';
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+const presets = [
+  { name: 'Soft tissue (W400 L40)', min: -160, max: 240 },
+  { name: 'Liver (W150 L70)', min: -5, max: 145 },
+  { name: 'Lung (W1500 L-600)', min: -1350, max: 150 },
+  { name: 'Bone (W2000 L500)', min: -500, max: 1500 },
+];
+---
+<Base title="Normal CT of the abdomen" section="normal">
+  <section class="hero"><span class="tag">pending physician review</span><h1>Normal CT of the abdomen</h1>
+  <p class="lead">A real portal venous abdominal CT without major abdominal disease. Find each organ, then change the window to see why windows matter.</p></section>
+  <Viewer base="normal_ct_2mm.nii.gz" presets={presets} />
+  <div class="credit">Image: Pancreas-CT, case PANCREAS_0002, The Cancer Imaging Archive, CC BY 3.0. Roth HR, Farag A, Turkbey EB, Lu L, Liu J, Summers RM (2016). Data From Pancreas-CT. <a href="https://doi.org/10.7937/K9/TCIA.2016.tNB1kqBU">doi:10.7937/K9/TCIA.2016.tNB1kqBU</a>. Resampled to 2 mm, pixel data only. Used under the <a href="https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/">TCIA data usage policy</a>. <a href={`${b}/credits/`}>Credits</a></div>
+  <div class="prose">
+    <h2>What this scan is</h2>
+    <p>The source collection is 80 patients scanned about 70 seconds after intravenous contrast (portal venous phase). Seventeen are healthy kidney donors. The other patients were chosen by a radiologist because they had no major abdominal disease and no pancreatic tumour. This case is one of the 80, so it is a good reference for normal portal venous anatomy, but the collection does not say which group this patient is in.</p>
+    <h2>Step 1. Use the axial view first</h2>
+    <p>Scroll from top to bottom. A CT is read as a stack of axial slices, with the patient's right on the left of the screen and the patient seen from the feet. Use the crosshair to follow one structure across slices: the aorta in front of the spine, the inferior vena cava to its right, the liver on the screen left, the spleen on the screen right.</p>
+    <h2>Step 2. Learn what a window does</h2>
+    <p>CT stores a number in Hounsfield units (HU) for each voxel. The screen can show only about 256 grey levels, so a window picks which HU range gets them. Window level is the centre, window width is the range.</p>
+    <ul>
+      <li>Soft tissue (width 400, level 40): the standard window for the abdomen.</li>
+      <li>Liver (width 150, level 70): a narrow window that makes small density differences in the liver and spleen easier to see.</li>
+      <li>Lung (width 1500, level -600): shows lung parenchyma and airways. In this scan only the lung bases are included.</li>
+      <li>Bone (width 2000, level 500): shows cortex and trabecular detail of the spine and ribs.</li>
+    </ul>
+    <p>Click the same spot, for example the liver, in the soft tissue window and in the liver window. The HU readout under the viewer does not change. Only the display does.</p>
+    <h2>Step 3. Typical HU values to remember</h2>
+    <p>Air about -1000, fat about -100 to -50, water 0, unenhanced soft tissue about 20 to 70, dense cortical bone above 700. After contrast, vessels and enhancing organs are brighter. These are textbook ranges and they vary by scanner, patient and timing. Check them yourself with the crosshair on fat, muscle, liver, aorta and spine in this case.</p>
+    <p class="note">Draft lesson. The organ-by-organ walkthrough, normal sizes and common variants will be added and checked against sources before review.</p>
+  </div>
+</Base>
