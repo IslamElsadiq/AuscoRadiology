@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Viewer from '../../components/Viewer.astro';
+const presets = [
+  { name: 'Soft tissue (W400 L40)', min: -160, max: 240 },
+  { name: 'Liver (W150 L70)', min: -5, max: 145 },
+  { name: 'Lung (W1500 L-600)', min: -1350, max: 150 },
+  { name: 'Bone (W2000 L500)', min: -500, max: 1500 },
+];
+---
+<Base title="Liver mass on CT" section="lesions">
+  <section class="hero"><span class="tag">pending physician review</span><h1>Liver mass on CT</h1>
+  <p class="lead">A real contrast-enhanced abdominal CT with a large liver tumour. Use the viewer first, then read the notes.</p></section>
+  <Viewer base="liver_ct_2mm.nii.gz" overlay="liver_labels_2mm.nii.gz" presets={presets} />
+  <div class="credit">Image: Medical Segmentation Decathlon, Task03 Liver, case liver_100 (IRCAD), resampled to 2 mm. CC BY-SA 4.0, so this derived volume is CC BY-SA 4.0 too. Tumour outline: expert segmentation from the same dataset. <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/credits/`}>Credits</a></div>
+  <div class="prose">
+    <h2>What the numbers show in this case</h2>
+    <p>Measured on the original voxels: liver parenchyma about 111 HU, tumour about 61 HU, so the mass is hypodense to the liver. Drag the crosshair over each and read the HU line under the viewer.</p>
+    <h2>How to read it</h2>
+    <ul>
+      <li>Start in the Liver window. A narrow window spreads the small HU difference between tumour and liver across the grey scale.</li>
+      <li>Switch to Soft tissue, then compare. The mass becomes harder to see as the window widens.</li>
+      <li>Scroll in axial, then use coronal and sagittal to see craniocaudal extent. Use the 3D view with the overlay on and off.</li>
+    </ul>
+    <p class="note">Draft lesson. The full explanation (phases, differential, what to report) will be added and checked against sources before review.</p>
+  </div>
+</Base>
