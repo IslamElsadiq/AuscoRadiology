@@ -7,11 +7,23 @@ const volumes = [
   { label: 'T2', url: 'normal_T2.nii.gz' },
   { label: 'FLAIR', url: 'normal_FLAIR.nii.gz' },
 ];
+const landmarks = [
+  { name: 'Corpus callosum', vox: [67,85,82], mm: [4.6, 24.3, 47.8], level: 1, note: 'The big white matter bridge between the hemispheres. Best seen in the sagittal view, arched above the ventricles.' },
+  { name: 'Lateral ventricle (frontal horn)', vox: [77,98,70], mm: [19.6, 43.8, 29.8], level: 1, note: 'CSF space at the front of the ventricular system. CSF is dark on T1 and FLAIR, bright on T2.' },
+  { name: 'Thalamus', vox: [80,72,70], mm: [24.1, 4.8, 29.8], level: 1, note: 'Grey matter mass beside the third ventricle, behind the frontal horns.' },
+  { name: 'Pons', vox: [66,72,45], mm: [3.1, 4.8, -7.8], level: 1, note: 'The bulge of the brainstem in front of the fourth ventricle.' },
+  { name: 'Cerebellum', vox: [85,40,45], mm: [31.6, -43.2, -7.8], level: 1, note: 'Behind the brainstem, with fine parallel folds (folia).' },
+  { name: 'Caudate head', vox: [84,98,70], mm: [30.1, 43.8, 29.8], level: 2, note: 'Grey matter bulging into the lateral wall of the frontal horn.' },
+  { name: 'Putamen', vox: [95,85,70], mm: [46.6, 24.3, 29.8], level: 2, note: 'Grey matter lateral to the internal capsule. Together with the globus pallidus it forms the lentiform nucleus.' },
+  { name: 'Fourth ventricle', vox: [65,60,45], mm: [1.6, -13.2, -7.8], level: 2, note: 'Small CSF space between the pons and the cerebellum.' },
+  { name: 'Frontal lobe', vox: [67,125,70], mm: [4.6, 84.3, 29.8], level: 2, note: 'Cortex and white matter in front of the frontal horns.' },
+  { name: 'Occipital lobe', vox: [67,40,70], mm: [4.6, -43.2, 29.8], level: 2, note: 'The back of the brain, behind the posterior ventricles.' },
+];
 ---
 <Base title="Normal brain MRI" section="normal">
   <section class="hero"><span class="tag">pending physician review</span><h1>Normal brain MRI: T1, T2 and FLAIR</h1>
   <p class="lead">One healthy adult volunteer scanned at 3 tesla, three sequences in the same position. Switch sequence and look at the same structure each time.</p></section>
-  <Viewer base="" volumes={volumes} />
+  <Viewer base="" volumes={volumes} landmarks={landmarks} />
   <div class="credit">Image: NIMH Healthy Research Volunteer Dataset, OpenNeuro ds005752, participant ON00400. CC0 (public domain dedication). Nugent AC et al. (2022), Scientific Data 9:518, <a href="https://doi.org/10.1038/s41597-022-01623-9">doi:10.1038/s41597-022-01623-9</a>. Resampled to 1.5 mm, pixel data only. <a href={`${b}/credits/`}>Credits</a></div>
   <div class="prose">
     <h2>What this scan is</h2>
@@ -25,6 +37,16 @@ const volumes = [
       <li><mark class="hl green">FLAIR</mark>: T2 contrast with the <mark class="hl red">CSF signal suppressed</mark>, so normal CSF is dark and disease near CSF is easier to see.</li>
     </ul>
     <p>In this normal case, check on each sequence: the ventricles, the sulci, the grey-white boundary, the corpus callosum on the sagittal view, the cerebellum and the brainstem.</p>
+    <div class="adv" data-level="2"><h2>Intermediate: signal rules by sequence</h2>
+    <ul><li><mark class="hl yellow">T1</mark>: CSF dark, white matter brighter than grey matter, fat bright. Best for anatomy.</li>
+    <li><mark class="hl blue">T2</mark>: CSF bright, white matter darker than grey matter. Fluid and many lesions are bright.</li>
+    <li><mark class="hl green">FLAIR</mark>: a T2 image with CSF signal suppressed, so CSF is dark and lesions next to ventricles or the cortex stand out.</li></ul>
+    <p>Switch sequence while the crosshair stays on the same point and say what changed for CSF, white matter and grey matter.</p></div>
+    <div class="adv" data-level="3"><h2>Advanced: normal things that look abnormal</h2>
+    <ul><li>Small bright spots on T2 and FLAIR can be normal perivascular spaces or small white matter changes, and they become more common with age. Judge them by location, number and shape.</li>
+    <li>CSF flow and vessel pulsation can add artefacts to FLAIR and T2, especially near the basal cisterns.</li>
+    <li>A cavum septum pellucidum, a thin fluid space between the frontal horns, is a common normal variant.</li>
+    <li>This volume was resampled to 1.5 mm and the three sequences were not registered by me, so small misalignment between them is possible.</li></ul></div>
     <p class="note">MRI intensities are arbitrary units, not HU. The lesion lessons use the same sequences, so compare them with this page. Draft lesson, to be expanded and checked against sources before review.</p>
   </div>
 </Base>
