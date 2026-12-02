@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brain MRI viewer | AuscoRadiology</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Brain MRI: four sequences of one real case</h1><a href="index.html">Home</a><a href="ct.html">CT viewer</a><a href="credits.html">Credits</a> <span class="tag">pending physician review</span></header>
+<main>
+<div class="bar" id="seq"></div>
+<div class="bar" id="views"></div>
+<div class="vw"><canvas id="gl2"></canvas></div>
+<p class="note">Switch sequence and the crosshair stays at the same place, so you can compare the same spot on T1, T1 after contrast, T2 and FLAIR. Sequences were placed in one grid using the scanner geometry only (no registration), so small offsets are possible. FLAIR was acquired with 3 mm slices and looks coarse in some views. Intensities are arbitrary MRI units, not HU.</p>
+<p id="hu" class="note"></p>
+<div class="credit">Image: UPENN-GBM collection, case UPENN-GBM-00006, The Cancer Imaging Archive (TCIA), CC BY 4.0. Converted to 1.5 mm volumes, pixel data only. The scan is defaced. No attempt may be made to identify the patient. Full citation, DOI and TCIA policy link on the <a href="credits.html">credits page</a>.</div>
+</main>
+<script src="niivue.umd.js"></script>
+<script>
+const S=[['T1','aligned_T1.nii.gz'],['T1 + contrast','aligned_T1post.nii.gz'],['T2','aligned_T2.nii.gz'],['FLAIR','aligned_FLAIR.nii.gz']];
+const nv=new niivue.Niivue({backColor:[0,0,0,1],crosshairColor:[1,0.2,0.2,1],multiplanarShowRender:niivue.SHOW_RENDER.ALWAYS,isRadiologicalConvention:true});
+nv.attachTo('gl2');
+async function show(i){
+ const keep=nv.scene.crosshairPos.slice();
+ await nv.loadVolumes([{url:''+S[i][1],colormap:'gray'}]);
+ nv.scene.crosshairPos=keep; nv.updateGLVolume();
+ [...document.getElementById('seq').children].forEach((c,j)=>c.className=i==j?'on':'');
+}
+(async()=>{
+ const sq=document.getElementById('seq');
+ S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[0];b.onclick=()=>show(i);sq.appendChild(b)});
+ await show(0); nv.setMultiplanarLayout(2);
+ const vw=document.getElementById('views');
+ [['Axial',0],['Coronal',1],['Sagittal',2],['3D',4],['All 4',3]].forEach(([n,t])=>{const b=document.createElement('button');b.textContent=n;
+  b.onclick=()=>{nv.setSliceType(t==3?nv.sliceTypeMultiplanar:t==4?nv.sliceTypeRender:t==0?nv.sliceTypeAxial:t==1?nv.sliceTypeCoronal:nv.sliceTypeSagittal)};vw.appendChild(b)});
+ nv.onLocationChange=d=>{document.getElementById('hu').textContent=d.string};
+})();
+
+(function(){const q=new URLSearchParams(location.hash.slice(1));
+ const go=()=>{ if(!nv.volumes.length){return setTimeout(go,500)}
+  const bs=[...document.querySelectorAll('button')];
+  for(const [k,v] of q){const b=bs.find(x=>x.textContent.toLowerCase().startsWith(v.toLowerCase())); if(b)b.click();}};
+ if(location.hash)setTimeout(go,3000);})();
+</script></body></html>
