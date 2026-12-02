@@ -29,7 +29,7 @@ const cfg = JSON.stringify({ data, base: b });
         <h2>{c.name}</h2>
         <div class="wavebox"><svg class="wave" viewBox="0 0 750 120" preserveAspectRatio="none"></svg></div>
         <div class="legend"><span class="i">Inspiration</span><span class="e">Expiration</span><span class="a">Added sound</span></div>
-        <audio controls preload="none" src={`${b}/data/lung_${c.id}.mp3`}></audio>
+        <audio controls preload="none" aria-label={c.name} src={`${b}/data/lung_${c.id}.mp3`}></audio>
         <dl><dt>Timing</dt><dd>{c.timing}</dd><dt>Where</dt><dd>{c.where}</dd><dt>Tell it apart</dt><dd>{c.tell}</dd></dl>
         <div class="think"><span>Think:</span> <strong>{c.think}</strong><p>{c.hint}</p></div>
       </article>
