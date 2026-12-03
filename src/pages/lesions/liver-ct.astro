@@ -7,11 +7,18 @@ const presets = [
   { name: 'Lung (W1500 L-600)', min: -1350, max: 150 },
   { name: 'Bone (W2000 L500)', min: -500, max: 1500 },
 ];
+
+const landmarks = [
+  { name: 'Tumour', vox: [111.5,110.9,89], mm: [34.8, -98.3, 422.2], level: 1, note: 'The mass itself. Mean density about 57 HU against 106 HU for the liver around it, so it is hypodense and shows best in the Liver window. The outline drawn on the image is the expert segmentation from the dataset.' },
+  { name: 'Liver', vox: [121,67,89], mm: [53.8, -186.0, 422.2], level: 1, note: 'Normal liver parenchyma on the same slice, for comparison. Read the HU line here and then over the tumour.' },
+  { name: 'Aorta', vox: [86,76,89], mm: [-16.2, -168.0, 422.2], level: 1, note: 'Bright round vessel in front of the spine, about 150 to 190 HU. It shows how bright contrast-filled blood is at this phase.' },
+  { name: 'Vertebral body', vox: [88,60,89], mm: [-12.2, -200.0, 422.2], level: 1, note: 'Trabecular bone behind the aorta, about 200 to 300 HU. Switch to the bone window to see its cortex.' },
+];
 ---
 <Base title="Liver mass on CT" section="lesions">
   <section class="hero"><span class="tag">pending physician review</span><h1>Liver mass on CT</h1>
   <p class="lead">A real contrast-enhanced abdominal CT with a large liver tumour. Use the viewer first, then read the notes.</p></section>
-  <Viewer base="liver_ct_2mm.nii.gz" overlay="liver_labels_2mm.nii.gz" presets={presets} />
+  <Viewer base="liver_ct_2mm.nii.gz" overlay="liver_labels_2mm.nii.gz" presets={presets} landmarks={landmarks} tol={8} start={[34.8, -98.3, 422.2]} />
   <div class="credit">Image: Medical Segmentation Decathlon, Task03 Liver, case liver_100 (IRCAD), resampled to 2 mm. CC BY-SA 4.0, so this derived volume is CC BY-SA 4.0 too. Tumour outline: expert segmentation from the same dataset. <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/credits/`}>Credits</a></div>
   <div class="prose">
     <h2>What the numbers show in this case</h2>
