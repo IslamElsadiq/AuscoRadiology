@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base title="Auscultation" section="auscultation">
-  <section class="hero"><h1>Auscultation</h1><p class="lead">Real recordings from real patients. Listen, watch the breath cycle, then decide what you heard.</p></section>
+  <section class="hero"><h1>Auscultation</h1><p class="lead">Listen, watch the cycle on the waveform, then decide what you heard. Some recordings are unverified and marked as such.</p></section>
   <div class="grid">
     <a class="card" href={`${b}/auscultation/lungs/`}><span class="tag ok">live</span><span class="tag">pending review</span><h3>Lung sounds</h3><p>Normal, wheeze, rhonchi, stridor and crackles, with inspiration and expiration marked on the waveform.</p></a>
     <a class="card" href={`${b}/auscultation/heart/`}><span class="tag ok">live</span><span class="tag">pending review</span><h3>Heart sounds</h3><p>Normal and murmurs with S1, S2, systole and diastole marked, and the listening point on a chest map.</p></a>
