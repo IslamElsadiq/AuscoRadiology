@@ -65,3 +65,4 @@ mark.bgred{background:rgba(255,107,122,.18)}mark.bggreen{background:rgba(74,222,
 .own{margin-top:36px}
 
 @media(max-width:720px){nav .wrap{gap:14px;font-size:14px}nav .brand{font-size:14px}nav .wrap::-webkit-scrollbar{display:none}}
+.note.warn{border-left:3px solid #ffb300;padding:6px 10px;background:#1b1650;color:#ffd27a}
