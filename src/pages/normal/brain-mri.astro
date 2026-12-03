@@ -8,16 +8,16 @@ const volumes = [
   { label: 'FLAIR', url: 'normal_FLAIR.nii.gz' },
 ];
 const landmarks = [
-  { name: 'Corpus callosum', vox: [67,85,82], mm: [4.6, 24.3, 47.8], level: 1, note: 'The big white matter bridge between the hemispheres. Best seen in the sagittal view, arched above the ventricles.' },
-  { name: 'Lateral ventricle (frontal horn)', vox: [77,98,70], mm: [19.6, 43.8, 29.8], level: 1, note: 'CSF space at the front of the ventricular system. CSF is dark on T1 and FLAIR, bright on T2.' },
-  { name: 'Thalamus', vox: [80,72,70], mm: [24.1, 4.8, 29.8], level: 1, note: 'Grey matter mass beside the third ventricle, behind the frontal horns.' },
-  { name: 'Pons', vox: [66,72,45], mm: [3.1, 4.8, -7.8], level: 1, note: 'The bulge of the brainstem in front of the fourth ventricle.' },
-  { name: 'Cerebellum', vox: [85,40,45], mm: [31.6, -43.2, -7.8], level: 1, note: 'Behind the brainstem, with fine parallel folds (folia).' },
-  { name: 'Caudate head', vox: [84,98,70], mm: [30.1, 43.8, 29.8], level: 2, note: 'Grey matter bulging into the lateral wall of the frontal horn.' },
-  { name: 'Putamen', vox: [95,85,70], mm: [46.6, 24.3, 29.8], level: 2, note: 'Grey matter lateral to the internal capsule. Together with the globus pallidus it forms the lentiform nucleus.' },
-  { name: 'Fourth ventricle', vox: [65,60,45], mm: [1.6, -13.2, -7.8], level: 2, note: 'Small CSF space between the pons and the cerebellum.' },
-  { name: 'Frontal lobe', vox: [67,125,70], mm: [4.6, 84.3, 29.8], level: 2, note: 'Cortex and white matter in front of the frontal horns.' },
-  { name: 'Occipital lobe', vox: [67,40,70], mm: [4.6, -43.2, 29.8], level: 2, note: 'The back of the brain, behind the posterior ventricles.' },
+  { name: 'Corpus callosum', off: true, vox: [67,85,82], mm: [4.6, 24.3, 47.8], level: 1, note: 'The big white matter bridge between the hemispheres. Best seen in the sagittal view, arched above the ventricles.' },
+  { name: 'Lateral ventricle (frontal horn)', off: true, vox: [77,98,70], mm: [19.6, 43.8, 29.8], level: 1, note: 'CSF space at the front of the ventricular system. CSF is dark on T1 and FLAIR, bright on T2.' },
+  { name: 'Thalamus', off: true, vox: [80,72,70], mm: [24.1, 4.8, 29.8], level: 1, note: 'Grey matter mass beside the third ventricle, behind the frontal horns.' },
+  { name: 'Pons', off: true, vox: [66,72,45], mm: [3.1, 4.8, -7.8], level: 1, note: 'The bulge of the brainstem in front of the fourth ventricle.' },
+  { name: 'Cerebellum', off: true, vox: [85,40,45], mm: [31.6, -43.2, -7.8], level: 1, note: 'Behind the brainstem, with fine parallel folds (folia).' },
+  { name: 'Caudate head', off: true, vox: [84,98,70], mm: [30.1, 43.8, 29.8], level: 2, note: 'Grey matter bulging into the lateral wall of the frontal horn.' },
+  { name: 'Putamen', off: true, vox: [95,85,70], mm: [46.6, 24.3, 29.8], level: 2, note: 'Grey matter lateral to the internal capsule. Together with the globus pallidus it forms the lentiform nucleus.' },
+  { name: 'Fourth ventricle', off: true, vox: [65,60,45], mm: [1.6, -13.2, -7.8], level: 2, note: 'Small CSF space between the pons and the cerebellum.' },
+  { name: 'Frontal lobe', off: true, vox: [67,125,70], mm: [4.6, 84.3, 29.8], level: 2, note: 'Cortex and white matter in front of the frontal horns.' },
+  { name: 'Occipital lobe', off: true, vox: [67,40,70], mm: [4.6, -43.2, 29.8], level: 2, note: 'The back of the brain, behind the posterior ventricles.' },
 ];
 ---
 <Base title="Normal brain MRI" section="normal">
