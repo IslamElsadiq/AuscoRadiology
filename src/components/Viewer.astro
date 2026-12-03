@@ -73,14 +73,21 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
     mk(q('zoom'), 'Zoom in', () => zoomTo(z => z * 1.4));
     mk(q('zoom'), 'Zoom out', () => zoomTo(z => z / 1.4));
     mk(q('zoom'), 'Reset view', () => { nv.scene.pan2Dxyzmm = [0, 0, 0, 1]; nv.drawScene(); });
-    // keep a pan from pushing the image out of its tile
+    // keep a pan inside the image: no room to pan at zoom 1, more room as you zoom in
     const clampPan = () => {
       const z = nv.scene.pan2Dxyzmm[3];
+      const hdr: any = (nv.volumes[0] as any)?.hdr;
+      const span = [0, 0, 0];
+      if (hdr && hdr.dims && hdr.pixDims) for (let a = 0; a < 3; a++) span[a] = Math.abs(hdr.dims[a + 1] * hdr.pixDims[a + 1]);
       const lim = [Infinity, Infinity, Infinity];
       (nv.screenSlices || []).forEach((t: any) => {
         if (t.axCorSag > 2 || !t.fovMM) return;
         const ax = [[0, 1], [0, 2], [1, 2]][t.axCorSag];
-        ax.forEach((a: number, i: number) => { lim[a] = Math.min(lim[a], Math.abs(t.fovMM[i]) * 0.12 * Math.max(1, z)); });
+        ax.forEach((a: number, i: number) => {
+          const f = Math.abs(t.fovMM[i]);
+          const room = span[a] > 0 ? Math.max(0, (span[a] - f) / 2) : 0;
+          lim[a] = Math.min(lim[a], z * (room + f * 0.02));
+        });
       });
       const p = nv.scene.pan2Dxyzmm.slice();
       let moved = false;
@@ -120,7 +127,7 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
         });
         Object.keys(items).forEach(key => {
           const l = tiles[Number(key)]; const cx = (l[0] + l[2] / 2) * sx; const L = items[Number(key)];
-          const top = l[1] * sy + 4, bot = (l[1] + l[3]) * sy - 4, BH = 18, GAP = 3;
+          const top = l[1] * sy + 4, bot = (l[1] + l[3]) * sy - 4, BH = 17, GAP = 6;
           [true, false].forEach(left => {
             const side = L.filter((i: any) => (i.x < cx) === left).sort((a: any, b: any) => a.y - b.y);
             if (!side.length) return;
