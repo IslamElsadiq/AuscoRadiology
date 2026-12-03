@@ -50,7 +50,7 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
     const T: [string, number][] = [['Axial', nv.sliceTypeAxial],['Coronal', nv.sliceTypeCoronal],['Sagittal', nv.sliceTypeSagittal],['3D', nv.sliceTypeRender],['All 4', nv.sliceTypeMultiplanar]];
     T.forEach(([n, t]) => mk(q('views'), n, () => nv.setSliceType(t)));
     let panOn = false;
-    const panBtn = mk(q('views'), 'Pan: off', () => {
+    const panBtn = mk(q('zoom'), 'Pan: off', () => {
       panOn = !panOn;
       (nv.opts as any).dragModePrimary = panOn ? 3 : 8;
       panBtn.textContent = 'Pan: ' + (panOn ? 'on' : 'off');
@@ -104,18 +104,24 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
         });
         Object.keys(items).forEach(key => {
           const l = tiles[Number(key)]; const cx = (l[0] + l[2] / 2) * sx; const L = items[Number(key)];
+          const top = l[1] * sy + 4, bot = (l[1] + l[3]) * sy - 4, BH = 18, GAP = 3;
           [true, false].forEach(left => {
             const side = L.filter((i: any) => (i.x < cx) === left).sort((a: any, b: any) => a.y - b.y);
-            const top = l[1] * sy + 2, bot = (l[1] + l[3]) * sy - 2; const step = Math.max(13, Math.min(19, (bot - top) / Math.max(side.length, 1))); let prev = top - step;
-            side.forEach((i: any) => {
-              const tw = i.name.length * 6.3 + 12; const ly = Math.min(Math.max(prev + step, i.y - 8), bot - step + 2); prev = ly;
+            if (!side.length) return;
+            const ys: number[] = side.map((i: any) => Math.max(top, Math.min(bot - BH, i.y - BH / 2)));
+            for (let k = 1; k < ys.length; k++) if (ys[k] < ys[k - 1] + BH + GAP) ys[k] = ys[k - 1] + BH + GAP;
+            let over = ys[ys.length - 1] + BH - bot;
+            for (let k = ys.length - 1; k >= 0 && over > 0; k--) { ys[k] -= over; if (k > 0 && ys[k] < ys[k - 1] + BH + GAP) { over = ys[k - 1] + BH + GAP - ys[k]; } else { over = 0; } }
+            side.forEach((i: any, k: number) => {
+              const ly = Math.max(top, ys[k]);
+              const tw = i.name.length * 6.3 + 12;
               const lx = left ? l[0] * sx + 6 : (l[0] + l[2]) * sx - 6 - tw;
               const ex = left ? lx + tw : lx;
               const g = el('g', {});
-              g.appendChild(el('line', { x1: ex, y1: ly + 7, x2: i.x, y2: i.y, stroke: '#ffb300', 'stroke-width': 1.5 }));
+              g.appendChild(el('line', { x1: ex, y1: ly + BH / 2, x2: i.x, y2: i.y, stroke: '#ffb300', 'stroke-width': 1.5 }));
               g.appendChild(el('circle', { cx: i.x, cy: i.y, r: 4, fill: '#ffb300', stroke: '#120e33', 'stroke-width': 1 }));
-              g.appendChild(el('rect', { x: lx, y: ly - 1, width: tw, height: step - 2, rx: 4, fill: '#120e33', stroke: '#ffb300', opacity: 0.93 }));
-              const tx = el('text', { x: lx + 7, y: ly + step - 6, fill: '#fff', 'font-size': 10.5, 'font-weight': 600 }); tx.textContent = i.name; g.appendChild(tx);
+              g.appendChild(el('rect', { x: lx, y: ly, width: tw, height: BH - 2, rx: 4, fill: '#120e33', stroke: '#ffb300', opacity: 0.93 }));
+              const tx = el('text', { x: lx + 7, y: ly + BH - 6, fill: '#fff', 'font-size': 10.5, 'font-weight': 600 }); tx.textContent = i.name; g.appendChild(tx);
               ov.appendChild(g);
             });
           });
