@@ -23,7 +23,7 @@ const landmarks = [
 <Base title="Normal CT of the abdomen" section="normal">
   <section class="hero"><span class="tag">pending physician review</span><h1>Normal CT of the abdomen</h1>
   <p class="lead">A real portal venous abdominal CT without major abdominal disease. Find each organ, then change the window to see why windows matter.</p></section>
-  <Viewer base="normal_ct_2mm.nii.gz" presets={presets} landmarks={landmarks} tol={8} start={[-244, 230, 120]} />
+  <Viewer base="normal_ct_2mm.nii.gz" presets={presets} landmarks={landmarks} tol={8} start={[-244, 230, 120]} smooth={true} />
   <div class="credit">Image: Pancreas-CT, case PANCREAS_0002, The Cancer Imaging Archive, CC BY 3.0. Roth HR, Farag A, Turkbey EB, Lu L, Liu J, Summers RM (2016). Data From Pancreas-CT. <a href="https://doi.org/10.7937/K9/TCIA.2016.tNB1kqBU">doi:10.7937/K9/TCIA.2016.tNB1kqBU</a>. Resampled to 2 mm, pixel data only. Used under the <a href="https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/">TCIA data usage policy</a>. <a href={`${b}/credits/`}>Credits</a></div>
   <div class="prose">
     <h2>What this scan is</h2>
@@ -49,7 +49,7 @@ const landmarks = [
     <ul><li>Measure inside the structure and away from its edge, on at least a small area, not on one voxel.</li>
     <li>Dense oral contrast or bone can cause streaks near it that shift HU values (<mark class="hl blue">beam hardening</mark>).</li>
     <li>A value is only meaningful with its phase. The same liver reads differently before and after contrast.</li>
-    <li>This volume was resampled to 2 mm, so thin structures are blurred compared with the original scan.</li></ul></div>
+    <li>This volume was resampled to 2 mm, so thin structures are blurred compared with the original scan. It is also smoothed slightly for display: the 2 mm slices alias badly in the 3D view, and a small blur removes that banding.</li></ul></div>
     <p class="note">Pending physician review. Each arrow position was checked on its own slice at zoom, using the organ boundaries and the Hounsfield values at that point. The arrows are not taken from an organ segmentation.</p>
   </div>
 </Base>
