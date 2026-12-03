@@ -49,6 +49,15 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
     if (cfg.overlay) { let on = true; const b = mk(q('views'), 'Tumour overlay: on', () => { on = !on; nv.setOpacity(1, on ? 0.5 : 0); b.textContent = 'Tumour overlay: ' + (on ? 'on' : 'off'); b.classList.toggle('on', on); }); b.classList.add('on'); }
     const T: [string, number][] = [['Axial', nv.sliceTypeAxial],['Coronal', nv.sliceTypeCoronal],['Sagittal', nv.sliceTypeSagittal],['3D', nv.sliceTypeRender],['All 4', nv.sliceTypeMultiplanar]];
     T.forEach(([n, t]) => mk(q('views'), n, () => nv.setSliceType(t)));
+    let panOn = false;
+    const panBtn = mk(q('views'), 'Pan: off', () => {
+      panOn = !panOn;
+      (nv.opts as any).dragModePrimary = panOn ? 3 : 8;
+      panBtn.textContent = 'Pan: ' + (panOn ? 'on' : 'off');
+      panBtn.classList.toggle('on', panOn);
+      const loc = root.querySelector('[data-role=loc]') as HTMLElement | null;
+      if (loc) loc.textContent = panOn ? 'Pan is on. Drag a slice to move the image. Turn pan off to drag the crosshair again. Scroll still changes the slice.' : 'Scroll to change slice. Drag a slice to move the crosshair. Drag the 3D panel to rotate.';
+    });
     (window as any).__nv = nv;
     const zoomTo = (f: (z: number) => number) => {
       const z = Math.min(8, Math.max(1, f(nv.scene.pan2Dxyzmm[3])));
