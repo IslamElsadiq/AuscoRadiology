@@ -20,7 +20,7 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
   <div class="bar" data-role="zoom"></div>
   {landmarks.length > 0 && <div class="bar levelbar"><span class="lbl">Level</span><span data-role="levels"></span></div>}
   <div class="vw"><canvas aria-label="Interactive medical image viewer. Scroll to change slice."></canvas><svg class="ov" aria-hidden="true"></svg></div>
-  {landmarks.length > 0 && <p class="note warn">{shown > 0 ? "Unverified: arrows are placed by hand and were checked only on the opening slice, so treat them as approximate. Arrows for structures not yet checked are switched off. Pending physician review." : "Arrow labels for this scan are switched off until each position has been checked against the image."}</p>}
+  {landmarks.length > 0 && <p class="note warn">{shown > 0 ? "Arrow positions were checked one by one on their own slice, at zoom. An arrow appears only when the crosshair is within a few millimetres of that slice. Pending physician review." : "Arrow labels for this scan are switched off until each position has been checked against the image."}</p>}
   <p class="note" data-role="loc">Scroll to change slice. Drag a slice to move the crosshair. Drag the 3D panel to rotate.</p>
 </div>
 <script>
