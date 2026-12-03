@@ -7,11 +7,12 @@ interface Props {
   landmarks?: { off?: boolean; name: string; vox: number[]; mm: number[]; level: number; note: string }[];
   tol?: number;
   start?: number[];
+  smooth?: boolean;
 }
-const { volumes = [], base, overlay = '', presets = [], landmarks = [], tol = 16, start = [] } = Astro.props;
+const { volumes = [], base, overlay = '', presets = [], landmarks = [], tol = 16, start = [], smooth = false } = Astro.props;
 const shown = landmarks.filter((l: any) => !l.off).length;
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
-const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/${v.url}` })), base: base ? `${b}/data/${base}` : '', overlay: overlay ? `${b}/data/${overlay}` : '', presets, landmarks, tol, start });
+const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/${v.url}` })), base: base ? `${b}/data/${base}` : '', overlay: overlay ? `${b}/data/${overlay}` : '', presets, landmarks, tol, start, smooth });
 ---
 <div class="viewer" data-cfg={cfg}>
   <div class="bar" data-role="seq"></div>
@@ -59,6 +60,33 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
       if (loc) loc.textContent = panOn ? 'Pan is on. Drag a slice to move the image. Turn pan off to drag the crosshair again. Scroll still changes the slice.' : 'Scroll to change slice. Drag a slice to move the crosshair. Drag the 3D panel to rotate.';
     });
     (window as any).__nv = nv;
+    // light smoothing: the 2 mm CT slices alias in the 3D render, a small blur removes it
+    if (cfg.smooth) {
+      const v: any = nv.volumes[0];
+      const dims = v.hdr.dims as number[]; const nx = dims[1], ny = dims[2], nz = dims[3];
+      const src = v.img as any; const tmp = new Float32Array(src.length);
+      const pass = (stride: number, count: number, inner: number) => {
+        for (let i = 0; i < inner; i++) for (let c = 0; c < count; c++) {
+          const base = i * count * stride + c * stride;
+          for (let k = 0; k < stride; k++) {
+            const a = base + k, b = a + stride, d2 = b + stride;
+            tmp[a] = (src[a] + 2 * src[b] + src[d2]) / 4;
+          }
+        }
+      };
+      const blurAxis = (axis: 'x' | 'y' | 'z') => {
+        const line: number[] = []; const idx = (i: number, j: number, k: number) => i + nx * (j + ny * k);
+        const run = (len: number, at: (t: number) => number) => {
+          for (let t = 0; t < len; t++) line[t] = src[at(t)];
+          for (let t = 0; t < len; t++) { const p0 = line[Math.max(0, t - 1)], p1 = line[t], p2 = line[Math.min(len - 1, t + 1)]; src[at(t)] = (p0 + 2 * p1 + p2) / 4; }
+        };
+        if (axis === 'x') for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) run(nx, (t) => idx(t, j, k));
+        if (axis === 'y') for (let k = 0; k < nz; k++) for (let i = 0; i < nx; i++) run(ny, (t) => idx(i, t, k));
+        if (axis === 'z') for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) run(nz, (t) => idx(i, j, t));
+      };
+      blurAxis('x'); blurAxis('y'); blurAxis('z'); blurAxis('z');
+      nv.updateGLVolume();
+    }
     const zoomTo = (f: (z: number) => number) => {
       const z = Math.min(8, Math.max(1, f(nv.scene.pan2Dxyzmm[3])));
       nv.scene.pan2Dxyzmm = [0, 0, 0, z]; nv.drawScene();
