@@ -10,13 +10,13 @@ const presets = [
 ];
 const landmarks = [
   { name: 'Liver', vox: [80,145,60], mm: [-160.0, 290.0, 120.0], level: 1, note: 'The largest solid organ, on the patient right (screen left). In portal venous phase it is fairly uniform with bright vessels inside.' },
-  { name: 'Spleen', vox: [172,115,60], mm: [-344.0, 230.0, 120.0], level: 1, note: 'On the patient left (screen right), behind the stomach. Compare its density with the liver.' },
+  { name: 'Spleen', off: true, vox: [172,115,60], mm: [-344.0, 230.0, 120.0], level: 1, note: 'On the patient left (screen right), behind the stomach. Compare its density with the liver.' },
   { name: 'Right kidney', vox: [78,100,45], mm: [-156.0, 200.0, 90.0], level: 1, note: 'Retroperitoneal, beside the spine. Cortex is brighter than the medullary pyramids at this phase.' },
   { name: 'Left kidney', vox: [172,105,45], mm: [-344.0, 210.0, 90.0], level: 1, note: 'Usually sits slightly higher than the right. Check both sides for symmetry.' },
   { name: 'Aorta', vox: [122,121,60], mm: [-244.0, 242.0, 120.0], level: 1, note: 'Round bright vessel in front of the vertebral body, slightly to the patient left.' },
-  { name: 'Vertebral body', vox: [120,100,60], mm: [-240.0, 200.0, 120.0], level: 1, note: 'Dense trabecular bone. Switch to the bone window to see the cortex.' },
+  { name: 'Vertebral body', off: true, vox: [120,100,60], mm: [-240.0, 200.0, 120.0], level: 1, note: 'Dense trabecular bone. Switch to the bone window to see the cortex.' },
   { name: 'Stomach', vox: [160,140,60], mm: [-320.0, 280.0, 120.0], level: 1, note: 'On the patient left. Here it holds bright oral contrast with a pocket of gas in front.' },
-  { name: 'Spinal canal', vox: [122,90,60], mm: [-244.0, 180.0, 120.0], level: 2, note: 'Behind the vertebral body. The cord is soft tissue density and is not well separated from CSF on CT.' },
+  { name: 'Spinal canal', off: true, vox: [122,90,60], mm: [-244.0, 180.0, 120.0], level: 2, note: 'Behind the vertebral body. The cord is soft tissue density and is not well separated from CSF on CT.' },
   { name: 'Rib', vox: [42,108,60], mm: [-84.0, 216.0, 120.0], level: 2, note: 'Bright oval of cortical bone in the chest wall. Count ribs on the bone window.' },
 ];
 ---
