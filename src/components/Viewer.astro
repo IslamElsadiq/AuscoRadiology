@@ -4,11 +4,12 @@ interface Props {
   base: string;                                  // main volume url (CT) when no switcher
   overlay?: string;                              // label overlay url
   presets?: { name: string; min: number; max: number }[];
-  landmarks?: { name: string; vox: number[]; mm: number[]; level: number; note: string }[];
+  landmarks?: { off?: boolean; name: string; vox: number[]; mm: number[]; level: number; note: string }[];
   tol?: number;
   start?: number[];
 }
 const { volumes = [], base, overlay = '', presets = [], landmarks = [], tol = 16, start = [] } = Astro.props;
+const shown = landmarks.filter((l: any) => !l.off).length;
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/${v.url}` })), base: base ? `${b}/data/${base}` : '', overlay: overlay ? `${b}/data/${overlay}` : '', presets, landmarks, tol, start });
 ---
@@ -19,7 +20,7 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
   <div class="bar" data-role="zoom"></div>
   {landmarks.length > 0 && <div class="bar levelbar"><span class="lbl">Level</span><span data-role="levels"></span></div>}
   <div class="vw"><canvas aria-label="Interactive medical image viewer. Scroll to change slice."></canvas><svg class="ov" aria-hidden="true"></svg></div>
-  {landmarks.length > 0 && <p class="note">Arrows on the image name each structure. They move with the slice and zoom. Scroll through the slices to meet more structures.</p>}
+  {landmarks.length > 0 && <p class="note warn">{shown > 0 ? "Unverified: arrows are placed by hand and were checked only on the opening slice, so treat them as approximate. Arrows for structures not yet checked are switched off. Pending physician review." : "Arrow labels for this scan are switched off until each position has been checked against the image."}</p>}
   <p class="note" data-role="loc">Scroll to change slice. Drag a slice to move the crosshair. Drag the 3D panel to rotate.</p>
 </div>
 <script>
@@ -79,7 +80,7 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
         const sx = W / cv.width, sy = H / cv.height;
         const c = nv.frac2mm(cp);
         const items: Record<number, any[]> = {}; const tiles: Record<number, any> = {};
-        cfg.landmarks.filter((m: any) => m.level <= lvl).forEach((m: any) => {
+        cfg.landmarks.filter((m: any) => !m.off && m.level <= lvl).forEach((m: any) => {
           (nv.screenSlices || []).forEach((tile: any, ti: number) => {
             const code = tile.axCorSag; if (code > 2 || !tile.fovMM) return;
             const ax = [2, 1, 0][code];
