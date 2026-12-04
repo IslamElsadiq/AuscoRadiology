@@ -18,7 +18,7 @@ const landmarks = [
 <Base title="Liver mass on CT" section="lesions">
   <section class="hero"><span class="tag">pending physician review</span><h1>Liver mass on CT</h1>
   <p class="lead">A real contrast-enhanced abdominal CT with a large liver tumour. Use the viewer first, then read the notes.</p></section>
-  <Viewer base="liver_ct_2mm.nii.gz" overlay="liver_labels_2mm.nii.gz" presets={presets} landmarks={landmarks} tol={8} start={[34.8, -98.3, 422.2]} />
+  <Viewer base="liver_ct_2mm.nii.gz" overlay="liver_labels_2mm.nii.gz" presets={presets} landmarks={landmarks} tol={8} start={[34.8, -98.3, 422.2]} smooth={true} />
   <div class="credit">Image: Medical Segmentation Decathlon, Task03 Liver, case liver_100 (IRCAD), resampled to 2 mm. CC BY-SA 4.0, so this derived volume is CC BY-SA 4.0 too. Tumour outline: expert segmentation from the same dataset. <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/credits/`}>Credits</a></div>
   <div class="prose">
     <h2>What the numbers show in this case</h2>
@@ -29,6 +29,6 @@ const landmarks = [
       <li>Switch to Soft tissue, then compare. The mass becomes harder to see as the window widens.</li>
       <li>Scroll in axial, then use coronal and sagittal to see craniocaudal extent. Use the 3D view with the overlay on and off.</li>
     </ul>
-    <p class="note">Pending physician review. The explanation here is short and general. Label positions are approximate.</p>
+    <p class="note">Pending physician review. The explanation here is short and general. Label positions are approximate. The volume is also smoothed slightly for display, because 2 mm slices alias badly in the 3D view.</p>
   </div>
 </Base>
