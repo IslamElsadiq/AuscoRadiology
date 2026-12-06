@@ -15,7 +15,7 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
     </a>
     <a class="card sndcard" href={`${b}/auscultation/heart/`}>
-      <img src={`${b}/img/1-img_heart_wave.png`} alt="Waveform of a normal heart sound recording, with systole and diastole marked" width="750" height="150" />
+      <img src={`${b}/img/1-img_heart_wave2.png`} alt="Waveform of one cardiac cycle from a normal heart recording, with systole, diastole, S1 and S2 marked" width="750" height="150" />
       <div class="sndbody">
         <span class="tag ok">live</span><span class="tag">pending review</span>
         <h3>Heart sounds</h3>
@@ -24,6 +24,6 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
     </a>
   </div>
-  <p class="note">The two waveforms above are the first seconds of the normal recording on each page, drawn from the same data the pages use.</p>
+  <p class="note">The two waveforms above come from the normal recording on each page, drawn from the same data the pages use. The heart one shows a single cardiac cycle so the systole and diastole blocks can be read.</p>
   <div class="credit">Recordings: CirCor DigiScope Phonocardiogram Dataset v1.0.3, PhysioNet, Open Data Commons Attribution License v1.0, <a href="https://doi.org/10.13026/tshs-mw03">doi:10.13026/tshs-mw03</a>, and the author's own bank. <a href={`${b}/credits/`}>Credits</a></div>
 </Base>
