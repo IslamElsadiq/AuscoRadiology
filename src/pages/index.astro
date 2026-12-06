@@ -6,12 +6,22 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
   <section class="hero">
     <span class="tag">test build</span><span class="tag">pending physician review</span>
     <h1>Learn radiology and auscultation from real cases</h1>
-    <p class="lead">Real scans in an interactive viewer and recordings, with short lessons pending physician review. Free.</p>
+    <p class="lead">Real scans you can scroll through and real recordings you can play, with short lessons pending physician review. Free.</p>
+    <div class="cta">
+      <a href={`${b}/lesions/liver-ct/`}>Open a case</a>
+      <a class="ghost" href={`${b}/auscultation/heart/`}>Hear heart sounds</a>
+    </div>
   </section>
-  <div class="grid">
-    <a class="card" href={`${b}/normal/`}><h3>Normal</h3><p>Real normal cases first: what normal looks like in each modality.</p></a>
-    <a class="card" href={`${b}/lesions/`}><h3>Lesions</h3><p>Real pathology cases in an interactive viewer. Scroll through the case.</p></a>
-    <a class="card" href={`${b}/auscultation/`}><h3>Auscultation</h3><p>Real heart and lung sound recordings with the cycle marked on the waveform.</p></a>
-    <a class="card" href={`${b}/credits/`}><h3>Credits</h3><p>Every dataset, licence and change made to the data.</p></a>
+  <div class="preview">
+    <figure><img src={`${b}/img/1-img_liver.png`} alt="Axial CT slice of a liver with a large tumour outlined in red" width="520" height="482" /><figcaption>Liver CT, the tumour outlined from the dataset segmentation.</figcaption></figure>
+    <figure><img src={`${b}/img/2-img_ct.png`} alt="Axial CT slice of a normal abdomen on the soft tissue window" width="520" height="434" /><figcaption>Normal abdomen CT on the soft tissue window.</figcaption></figure>
+    <figure><img src={`${b}/img/3-img_flair.png`} alt="Axial FLAIR MRI slice of a normal brain" width="430" height="520" /><figcaption>Normal brain MRI, FLAIR sequence.</figcaption></figure>
+  </div>
+  <p class="note">Every image above was rendered from the case files this site serves. Nothing here is a drawing or a stock picture.</p>
+  <div class="grid home2">
+    <a class="card" href={`${b}/normal/`}><h3>Normal</h3><p>Two real normal cases, an abdomen CT and a brain MRI. Find each structure, then change the window or the sequence and watch it change.</p></a>
+    <a class="card" href={`${b}/lesions/`}><h3>Lesions</h3><p>Two real cases with the lesion outlined on the image: a liver tumour on CT and a brain tumour on MRI. Scroll through the case.</p></a>
+    <a class="card" href={`${b}/auscultation/`}><h3>Auscultation</h3><p>22 recordings, 10 from the CirCor dataset and 12 from the author's own bank. The cycle is marked on every waveform.</p></a>
+    <a class="card" href={`${b}/credits/`}><h3>Credits</h3><p>Every dataset, its licence, and every change made to the data.</p></a>
   </div>
 </Base>
