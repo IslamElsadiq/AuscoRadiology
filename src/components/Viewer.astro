@@ -8,12 +8,11 @@ interface Props {
   tol?: number;
   start?: number[];
   smooth?: boolean;
-  quick?: string;                                // low-resolution volume loaded first, replaced by base
 }
-const { volumes = [], base, overlay = '', presets = [], landmarks = [], tol = 16, start = [], smooth = false, quick = '' } = Astro.props;
+const { volumes = [], base, overlay = '', presets = [], landmarks = [], tol = 16, start = [], smooth = false } = Astro.props;
 const shown = landmarks.filter((l: any) => !l.off).length;
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
-const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/${v.url}` })), base: base ? `${b}/data/${base}` : '', overlay: overlay ? `${b}/data/${overlay}` : '', quick: quick ? `${b}/data/${quick}` : '', presets, landmarks, tol, start, smooth });
+const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/${v.url}` })), base: base ? `${b}/data/${base}` : '', overlay: overlay ? `${b}/data/${overlay}` : '', presets, landmarks, tol, start, smooth });
 ---
 <div class="viewer" data-cfg={cfg}>
   <div class="bar" data-role="seq"></div>
@@ -32,13 +31,9 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
   const q = (r: string) => root.querySelector<HTMLElement>(`[data-role=${r}]`)!;
   const mk = (p: HTMLElement, t: string, f: (b: HTMLButtonElement) => void) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => f(b); p.appendChild(b); return b; };
   const start = async () => {
-    if (location.search.indexOf('noquick') >= 0) cfg.quick = '';
-    const TM: any = { start: Math.round(performance.now()) }; (window as any).__t = TM;
     const nv = new Niivue({ backColor: [0,0,0,1], crosshairColor: [1,0.2,0.2,1], multiplanarShowRender: SHOW_RENDER.ALWAYS, isRadiologicalConvention: true });
     nv.attachToCanvas(root.querySelector('canvas')!);
-    const real = cfg.volumes.length ? cfg.volumes[0].url : cfg.base;
-    const first = cfg.quick || real;
-    let fullReady = !cfg.quick;
+    const first = cfg.volumes.length ? cfg.volumes[0].url : cfg.base;
     const vols: any[] = [{ url: first, colormap: 'gray' }];
     if (cfg.presets.length) { vols[0].cal_min = cfg.presets[0].min; vols[0].cal_max = cfg.presets[0].max; }
     if (cfg.overlay) vols.push({ url: cfg.overlay, colormap: 'red', opacity: 0.5, cal_min: 1.5, cal_max: 2 });
@@ -47,7 +42,6 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
     await nv.loadVolumes(vols);
     clearTimeout(ldSlow);
     if (ld) ld.hidden = true;
-    TM.first = Math.round(performance.now());
     nv.setMultiplanarLayout(2);
     if (cfg.overlay) {
       nv.addColormap('tumour', { R:[0,0,255], G:[0,0,0], B:[0,0,0], A:[0,0,255], I:[0,1,2] });
@@ -143,7 +137,6 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
       let last = '';
       const draw = () => {
         const W = cv.clientWidth, H = cv.clientHeight; if (!W) return;
-        if (!fullReady) { if (ov.firstChild) ov.innerHTML = ''; return; }
         const cp = nv.scene.crosshairPos;
         const sig = [cp.join(','), lvl, W, H, JSON.stringify((nv.screenSlices || []).map((t: any) => [t.leftTopWidthHeight, t.leftTopMM, t.fovMM]))].join('|');
         if (sig === last) return; last = sig;
@@ -193,25 +186,6 @@ const cfg = JSON.stringify({ volumes: volumes.map(v => ({ ...v, url: `${b}/data/
       ['Foundation', 'Intermediate', 'Advanced'].forEach((n, i) => { const b = mk(q('levels'), n, () => { lvl = i + 1; setOn(q('levels'), b); last = '';
         document.querySelectorAll<HTMLElement>('[data-level]').forEach(e => { e.hidden = Number(e.dataset.level) > lvl; }); }); if (i === 0) b.classList.add('on'); });
       document.querySelectorAll<HTMLElement>('[data-level]').forEach(e => { e.hidden = Number(e.dataset.level) > 1; });
-    }
-    // two-stage load: the 3 mm volume paints first, the 2 mm volume replaces it and keeps the view
-    if (cfg.quick) {
-      const swap = async () => {
-        const win = { min: nv.volumes[0].cal_min, max: nv.volumes[0].cal_max };
-        const mm = nv.frac2mm(nv.scene.crosshairPos).slice();
-        const pan = (nv.scene.pan2Dxyzmm || [0, 0, 0, 1]).slice();
-        const st = nv.opts.sliceType;
-        await nv.loadVolumes([{ url: real, colormap: 'gray', cal_min: win.min, cal_max: win.max }]);
-        nv.setSliceType(st);
-        nv.scene.pan2Dxyzmm = pan;
-        nv.scene.crosshairPos = nv.mm2frac(mm);
-        nv.updateGLVolume();
-        fullReady = true;
-        (window as any).__stage = 'full';
-        TM.full = Math.round(performance.now());
-      };
-      (window as any).__stage = 'quick';
-      setTimeout(swap, 150);
     }
     nv.onLocationChange = (d: any) => { q('loc').textContent = d.string; };
     // test hook: ?v=Coronal&p=Bone&s=T2
