@@ -4,8 +4,26 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base title="Auscultation" section="auscultation">
   <section class="hero"><h1>Auscultation</h1><p class="lead">Listen, watch the cycle on the waveform, then decide what you heard. Some recordings are unverified and marked as such.</p></section>
-  <div class="grid">
-    <a class="card" href={`${b}/auscultation/lungs/`}><span class="tag ok">live</span><span class="tag">pending review</span><h3>Lung sounds</h3><p>Normal, wheeze, rhonchi, stridor and crackles, with inspiration and expiration marked on the waveform.</p></a>
-    <a class="card" href={`${b}/auscultation/heart/`}><span class="tag ok">live</span><span class="tag">pending review</span><h3>Heart sounds</h3><p>Normal and murmurs with S1, S2, systole and diastole marked, and the listening point on a chest map.</p></a>
+  <div class="grid home2">
+    <a class="card sndcard" href={`${b}/auscultation/lungs/`}>
+      <img src={`${b}/img/2-img_lung_wave.png`} alt="Waveform of a normal breath sound recording, with inspiration and expiration marked" width="750" height="150" />
+      <div class="sndbody">
+        <span class="tag ok">live</span><span class="tag">pending review</span>
+        <h3>Lung sounds</h3>
+        <p>Five recordings from the CirCor dataset and six of the author's own. Normal, wheeze, rhonchi, stridor and crackles, with inspiration and expiration marked on the waveform.</p>
+        <p class="sndmeta">11 recordings, 5 to 15 seconds each</p>
+      </div>
+    </a>
+    <a class="card sndcard" href={`${b}/auscultation/heart/`}>
+      <img src={`${b}/img/1-img_heart_wave.png`} alt="Waveform of a normal heart sound recording, with systole and diastole marked" width="750" height="150" />
+      <div class="sndbody">
+        <span class="tag ok">live</span><span class="tag">pending review</span>
+        <h3>Heart sounds</h3>
+        <p>Five recordings from children and adolescents, and six of the author's own murmurs. S1, S2, systole and diastole are marked, and each recording is pinned to its listening point on a chest map.</p>
+        <p class="sndmeta">11 recordings, about 10 seconds each</p>
+      </div>
+    </a>
   </div>
+  <p class="note">The two waveforms above are the first seconds of the normal recording on each page, drawn from the same data the pages use.</p>
+  <div class="credit">Recordings: CirCor DigiScope Phonocardiogram Dataset v1.0.3, PhysioNet, Open Data Commons Attribution License v1.0, <a href="https://doi.org/10.13026/tshs-mw03">doi:10.13026/tshs-mw03</a>, and the author's own bank. <a href={`${b}/credits/`}>Credits</a></div>
 </Base>
