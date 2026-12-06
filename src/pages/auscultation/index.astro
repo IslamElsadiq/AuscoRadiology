@@ -6,7 +6,7 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
   <section class="hero"><h1>Auscultation</h1><p class="lead">Listen, watch the cycle on the waveform, then decide what you heard. Some recordings are unverified and marked as such.</p></section>
   <div class="grid home2">
     <a class="card sndcard" href={`${b}/auscultation/lungs/`}>
-      <img src={`${b}/img/2-img_lung_wave.png`} alt="Waveform of a normal breath sound recording, with inspiration and expiration marked" width="750" height="150" />
+      <img src={`${b}/img/2-img_lung_wave.png`} alt="Waveform of a normal breath sound recording, with inspiration and expiration marked" width="750" height="216" />
       <div class="sndbody">
         <span class="tag ok">live</span><span class="tag">pending review</span>
         <h3>Lung sounds</h3>
@@ -15,7 +15,7 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
     </a>
     <a class="card sndcard" href={`${b}/auscultation/heart/`}>
-      <img src={`${b}/img/1-img_heart_wave2.png`} alt="Waveform of one cardiac cycle from a normal heart recording, with systole, diastole, S1 and S2 marked" width="750" height="150" />
+      <img class="fit" src={`${b}/img/4-img_heart_wave7.png`} alt="Waveform of one cardiac cycle from a normal heart recording, with systole, diastole, S1 and S2 marked" width="750" height="216" />
       <div class="sndbody">
         <span class="tag ok">live</span><span class="tag">pending review</span>
         <h3>Heart sounds</h3>
