@@ -1,0 +1,161 @@
+{
+  "cases": [
+    {
+      "id": "liver-lesion",
+      "title": "Right upper quadrant pain and weight loss",
+      "subtitle": "CT abdomen · liver",
+      "modality": "CT",
+      "image": "img/thumb-liver.jpg",
+      "minutes": 6,
+      "level": "Core",
+      "presentation": "A 58-year-old man with three weeks of dull right upper quadrant pain, early satiety and 6 kg of unintentional weight loss. He has a history of hepatitis C. An abdominal CT was performed.",
+      "imaging": [
+        { "src": "img/thumb-liver.jpg", "caption": "Axial CT, soft-tissue window. The liver occupies most of the right upper quadrant.", "note": "Open the liver study in the viewer to scroll the whole series." }
+      ],
+      "viewer": "viewer.html?id=liver",
+      "questions": [
+        {
+          "q": "On this axial slice, which side of the body is the liver on?",
+          "options": ["The patient's right", "The patient's left", "It crosses the midline equally", "It depends on the window setting"],
+          "answer": 0,
+          "explain": "By radiological convention the left side of the image is the patient's right. The liver sits in the right upper quadrant and extends across the midline towards the left."
+        },
+        {
+          "q": "The segmentation in the viewer marks a focal lesion. What does that segmentation tell you on its own?",
+          "options": ["Where the lesion is, not what it is", "That the lesion is malignant", "That the lesion is a haemangioma", "The exact histological grade"],
+          "answer": 0,
+          "explain": "A segmentation is a boundary. It localises the lesion and lets you measure it; characterisation needs the multiphase contrast series, the patient's history and often histology."
+        },
+        {
+          "q": "Which single next step best characterises a liver lesion seen on an unenhanced series?",
+          "options": ["A multiphase contrast CT or MRI", "A repeat unenhanced CT in three months", "An abdominal ultrasound of the kidneys", "Immediate biopsy without further imaging"],
+          "answer": 0,
+          "explain": "Arterial, portal venous and delayed phases show the enhancement pattern, which is what distinguishes a haemangioma, a metastasis and hepatocellular carcinoma. Biopsy is usually reserved for lesions that remain indeterminate."
+        }
+      ],
+      "teaching": [
+        "Read the liver on every phase you have. A lesion that enhances in the arterial phase and washes out in the portal venous phase is the classic hepatocellular carcinoma pattern in a cirrhotic liver.",
+        "Measure the lesion in the same plane and phase each time. Comparing an arterial measurement with a delayed one is how errors creep into follow-up.",
+        "The dataset used here is a segmentation research set: it shows you where the lesion is, and nothing about its histology."
+      ]
+    },
+    {
+      "id": "brain-ring",
+      "title": "Headache with word-finding difficulty",
+      "subtitle": "MRI brain · four sequences",
+      "modality": "MRI",
+      "image": "img/thumb-brain-t2.jpg",
+      "minutes": 7,
+      "level": "Core",
+      "presentation": "A 61-year-old woman with two weeks of progressive headache, intermittent word-finding difficulty and one episode of right arm weakness that resolved. MRI was performed with and without contrast.",
+      "imaging": [
+        { "src": "img/thumb-brain-t1c.jpg", "caption": "Axial T1 after gadolinium. Compare the enhancing rim with the surrounding dark oedema.", "note": "Switch sequences in the viewer at the same slice position." },
+        { "src": "img/thumb-brain-t2.jpg", "caption": "Axial T2 at the same level. Fluid and oedema are bright.", "note": "" }
+      ],
+      "viewer": "viewer.html?id=brain",
+      "questions": [
+        {
+          "q": "Which sequence shows vasogenic oedema most conspicuously?",
+          "options": ["T2 and FLAIR", "T1 without contrast", "T1 after contrast", "None of them; oedema is only seen on CT"],
+          "answer": 0,
+          "explain": "Oedema is water: bright on T2, and bright on FLAIR once the free CSF signal is suppressed. FLAIR is usually the easiest place to see the extent of oedema around a lesion."
+        },
+        {
+          "q": "What does gadolinium add in this study?",
+          "options": ["It shows where the blood-brain barrier is disrupted", "It shortens the scan", "It replaces the need for T2", "It measures the tumour's metabolic activity"],
+          "answer": 0,
+          "explain": "Contrast leaks where the blood-brain barrier is broken, so enhancement marks the active margin of a lesion. It says nothing about metabolism; that needs PET or spectroscopy."
+        },
+        {
+          "q": "A ring-enhancing lesion with surrounding oedema has a differential. Which is the most appropriate next step?",
+          "options": ["Neurosurgical and oncology referral with the full imaging set", "Discharge with analgesia", "Repeat MRI in one year", "Start antibiotics without imaging review"],
+          "answer": 0,
+          "explain": "Ring enhancement covers high-grade glioma, metastasis and abscess. The distinction needs the full series, the clinical picture and often tissue, so the next step is a specialist referral, not a lone decision."
+        }
+      ],
+      "teaching": [
+        "Learn each sequence by what it does to water: T1 dark, T2 bright, FLAIR bright with CSF suppressed, T1+C bright where the barrier is broken.",
+        "Scroll the whole volume before you commit. A lesion that looks ring-enhancing on one slice may be uniformly enhancing two slices up.",
+        "The four sequences here are on a common grid, so the same slice number is the same anatomy in every sequence. That is the fastest way to learn to compare them."
+      ]
+    },
+    {
+      "id": "chest-effusion",
+      "title": "Progressive breathlessness over two weeks",
+      "subtitle": "Chest radiograph · two views",
+      "modality": "X-ray",
+      "image": "img/xr-effusion.jpg",
+      "minutes": 5,
+      "level": "Foundation",
+      "presentation": "A 72-year-old woman with known heart failure presents with worsening breathlessness, orthopnoea and ankle swelling. A chest radiograph is taken on admission.",
+      "imaging": [
+        { "src": "img/xr-effusion.jpg", "caption": "PA and lateral views. Both costophrenic angles are lost and the lower zones are opaque.", "note": "Open the annotated version to see the meniscus sign." }
+      ],
+      "viewer": "xray.html?id=xr-effusion",
+      "questions": [
+        {
+          "q": "What is the main finding?",
+          "options": ["Bilateral pleural effusions", "A left pneumothorax", "Right upper lobe collapse", "A normal film"],
+          "answer": 0,
+          "explain": "Both bases are opaque with a concave upper border and the costophrenic angles are blunted. The lateral view confirms fluid in the posterior sulcus."
+        },
+        {
+          "q": "Why does fluid collect in the posterior costophrenic sulcus first?",
+          "options": ["It is the most dependent part of the pleural space", "It has the largest blood supply", "It is the thinnest part of the pleura", "Because of the heart's position"],
+          "answer": 0,
+          "explain": "Gravity decides: the deepest, most dependent part fills first. That is why a lateral film can show a small effusion that the PA film misses, and why a supine film smears fluid across the hemithorax instead of blunting the angle."
+        },
+        {
+          "q": "Given the history and the bilateral symmetrical effusions, what is the most likely mechanism?",
+          "options": ["Raised pulmonary venous pressure from heart failure", "A primary pleural tumour", "A bacterial pneumonia of both bases", "Pulmonary embolism in both lungs"],
+          "answer": 0,
+          "explain": "Bilateral, roughly symmetrical effusions with cardiomegaly and the clinical picture point to a transudate from raised venous pressure. An asymmetric or unilateral effusion would push you to look for another cause."
+        }
+      ],
+      "teaching": [
+        "On an erect film about 200 mL of fluid blunts the costophrenic angle; on a supine film the same volume can be almost invisible, so match the film to the patient's position.",
+        "Look at the heart size, the upper lobe vessels and the septal lines together. One sign alone is weak; the combination is what carries the diagnosis.",
+        "Ultrasound at the bedside finds much smaller effusions than a radiograph, and it can guide the needle. That is why the ultrasound section of this site matters."
+      ]
+    },
+    {
+      "id": "knee-oa",
+      "title": "Knee pain on walking in a 62-year-old",
+      "subtitle": "Knee radiograph · weight bearing",
+      "modality": "X-ray",
+      "image": "img/xr-knee.jpg",
+      "minutes": 5,
+      "level": "Foundation",
+      "presentation": "A 62-year-old woman with six months of medial knee pain that is worse on walking and stairs, and stiffness after rest. She has a body mass index of 31. A weight-bearing radiograph is taken.",
+      "imaging": [
+        { "src": "img/xr-knee.jpg", "caption": "Erect AP radiograph of the right knee, weight bearing.", "note": "Compare the medial and lateral compartments at the same level." }
+      ],
+      "viewer": "xray.html?id=xr-knee",
+      "questions": [
+        {
+          "q": "Which compartment narrows first in typical knee osteoarthritis, and why?",
+          "options": ["The medial compartment, because it carries more load", "The lateral compartment, because it is thinner", "The patellofemoral joint always", "Neither; narrowing starts evenly"],
+          "answer": 0,
+          "explain": "The medial compartment bears most of the load in a normally aligned knee, so it narrows first. That is also why varus deformity develops as the disease progresses."
+        },
+        {
+          "q": "Why is a weight-bearing film required?",
+          "options": ["Joint space narrowing is underestimated on a non-weight-bearing film", "It shows the ligaments better", "It reduces radiation dose", "It is the only view that shows the patella"],
+          "answer": 0,
+          "explain": "With the knee unloaded, cartilage that is already lost can still look like a normal space. Weight bearing loads the joint and makes the narrowing visible, which is what changes management."
+        },
+        {
+          "q": "What is the most appropriate first-line management?",
+          "options": ["Education, weight management and graded exercise", "Immediate knee replacement", "Long-term opioids", "Arthroscopy to wash the joint"],
+          "answer": 0,
+          "explain": "Exercise, weight loss and education are the core of management for knee osteoarthritis; analgesia is adjunctive. Replacement is reserved for severe symptoms that have not responded, and arthroscopic lavage does not help osteoarthritis."
+        }
+      ],
+      "teaching": [
+        "Grade osteoarthritis on a weight-bearing film. Subchondral sclerosis, osteophytes and asymmetric narrowing are the structural signs to look for in order.",
+        "Pair the radiograph with the MRI atlas: the same knee anatomy that looks like a line on plain film is a cartilage surface, a meniscus and a ligament on MRI.",
+        "Radiographic severity and symptoms correlate loosely. Treat the patient, not the grade."
+      ]
+    }
+  ]
+}

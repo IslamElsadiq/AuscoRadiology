@@ -1,0 +1,105 @@
+{
+  "studies": [
+    {
+      "id": "xr-chest-pa",
+      "title": "Chest · PA erect",
+      "subtitle": "Normal posteroanterior radiograph",
+      "modality": "X-ray",
+      "file": "img/xr-chest-pa.jpg",
+      "w": 1400,
+      "h": 1601,
+      "caption": "A normal PA film. Read it in the same order every time: airway, bones, cardiac silhouette, diaphragm, effusions, fields, gastric bubble, hila, instruments.",
+      "pins": [
+        { "x": 0.50, "y": 0.085, "label": "Trachea", "text": "The tracheal air column should be central. A shift suggests collapse, effusion or a mediastinal problem on one side." },
+        { "x": 0.585, "y": 0.27, "label": "Aortic knuckle", "text": "The left border of the upper mediastinum. Loss of this contour can be the first sign of an anterior mediastinal mass." },
+        { "x": 0.415, "y": 0.40, "label": "Right hilum", "text": "The right hilum sits slightly lower than the left. Compare size and density with the other side rather than judging it alone." },
+        { "x": 0.555, "y": 0.375, "label": "Left hilum", "text": "The left pulmonary artery forms the upper part of the left hilum. Enlargement here is a common cause of a 'busy' hilum." },
+        { "x": 0.505, "y": 0.62, "label": "Cardiac silhouette", "text": "The cardiothoracic ratio is measured at the widest point: under half the thoracic width on a PA film. An AP film exaggerates it." },
+        { "x": 0.235, "y": 0.785, "label": "Right costophrenic angle", "text": "Should be a sharp, deep angle. Blunting means fluid, and a small effusion can hide here on a supine film." },
+        { "x": 0.755, "y": 0.775, "label": "Left costophrenic angle", "text": "Compare with the right. Asymmetry is more informative than the absolute appearance of either angle." },
+        { "x": 0.63, "y": 0.825, "label": "Gastric bubble", "text": "A normal finding under the left hemidiaphragm. Free air would sit above the liver on the right and is a different problem entirely." }
+      ],
+      "source": "Wikimedia Commons · Mikael Häggström",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "xr-chest-lat",
+      "title": "Chest · lateral",
+      "subtitle": "Normal lateral radiograph",
+      "modality": "X-ray",
+      "file": "img/xr-chest-lat.jpg",
+      "w": 1400,
+      "h": 1941,
+      "caption": "The lateral film answers what the PA cannot: retrosternal and retrocardiac space, the posterior costophrenic sulcus, and vertebral density.",
+      "pins": [
+        { "x": 0.42, "y": 0.33, "label": "Retrosternal clear space", "text": "Normally lucent. It is obliterated by an anterior mediastinal mass or right ventricular enlargement." },
+        { "x": 0.40, "y": 0.60, "label": "Retrocardiac space", "text": "A lucent triangle over the lower spine. Loss of lucency here means left lower lobe collapse or consolidation." },
+        { "x": 0.45, "y": 0.815, "label": "Hemidiaphragms", "text": "The right hemidiaphragm is usually higher and can be followed from anterior to posterior. A step suggests lobar collapse." },
+        { "x": 0.63, "y": 0.795, "label": "Posterior costophrenic sulcus", "text": "The deepest part of the pleural space. Fluid collects here first, which is why a lateral film shows a small effusion before a PA film does." },
+        { "x": 0.60, "y": 0.52, "label": "Vertebral bodies", "text": "They should get darker as you go down. A vertebra that stays white (the 'spine sign') means disease above it." }
+      ],
+      "source": "Wikimedia Commons · Mikael Häggström",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "xr-effusion",
+      "title": "Chest · bilateral effusions",
+      "subtitle": "PA and lateral views of the same patient",
+      "modality": "X-ray",
+      "file": "img/xr-effusion.jpg",
+      "w": 1400,
+      "h": 732,
+      "caption": "Two views of the same patient. Fluid blunts the costophrenic angles and produces a meniscus, higher laterally than medially.",
+      "pins": [
+        { "x": 0.155, "y": 0.60, "label": "Right base opacity", "text": "Dense lower-zone opacity with a concave upper border: the meniscus of pleural fluid." },
+        { "x": 0.345, "y": 0.58, "label": "Left base opacity", "text": "Smaller but in the same distribution. Bilateral effusions are more often transudates: heart failure, hypoalbuminaemia, renal failure." },
+        { "x": 0.10, "y": 0.72, "label": "Blunted angle", "text": "The costophrenic angle has been lost. On an erect film about 200 mL of fluid is needed to blunt it; on a supine film it smears up the hemithorax instead." },
+        { "x": 0.72, "y": 0.62, "label": "Lateral view · posterior sulcus", "text": "The lateral panel confirms the fluid sitting in the posterior costophrenic sulcus, which is where it collects first." }
+      ],
+      "source": "Wikimedia Commons · Chloe Kupelian",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "xr-kerley",
+      "title": "Chest · Kerley B lines",
+      "subtitle": "Interstitial oedema at the lung bases",
+      "modality": "X-ray",
+      "file": "img/xr-kerley.jpg",
+      "w": 1222,
+      "h": 1097,
+      "caption": "Short horizontal lines reaching the pleura at the base are thickened interlobular septa. They point to an interstitial process, usually pulmonary venous hypertension.",
+      "pins": [
+        { "x": 0.22, "y": 0.60, "label": "Kerley B lines", "text": "Thickened interlobular septa, 1-2 cm long, running horizontally to the pleural edge. Best seen at the bases in the costophrenic angles." },
+        { "x": 0.20, "y": 0.78, "label": "Basal opacity", "text": "Interstitial oedema concentrates in the dependent lung, so the bases look hazy before the upper zones do." },
+        { "x": 0.50, "y": 0.62, "label": "Cardiac silhouette", "text": "Look for an enlarged heart alongside the septal lines: the combination is what makes pulmonary venous hypertension the likely cause." }
+      ],
+      "source": "Wikimedia Commons · Mikael Häggström",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "xr-knee",
+      "title": "Knee · weight bearing",
+      "subtitle": "Erect AP radiograph of the right knee",
+      "modality": "X-ray",
+      "file": "img/xr-knee.jpg",
+      "w": 1400,
+      "h": 1981,
+      "caption": "A weight-bearing film is the honest view of joint space. Compare the medial and lateral compartments, then the alignment.",
+      "pins": [
+        { "x": 0.545, "y": 0.475, "label": "Medial compartment", "text": "The medial compartment narrows first in osteoarthritis because it carries more load. Grade the narrowing on a weight-bearing film, never on a non-weight-bearing one." },
+        { "x": 0.345, "y": 0.475, "label": "Lateral compartment", "text": "Normally wider than the medial side. Isolated lateral narrowing is less common and raises other diagnoses." },
+        { "x": 0.50, "y": 0.50, "label": "Tibial spines", "text": "The intercondylar eminence sits between the compartments and gives attachment to the cruciate ligaments." },
+        { "x": 0.655, "y": 0.375, "label": "Femoral condyle", "text": "Trace the subchondral line: sclerosis and small osteophytes are the earliest structural signs of osteoarthritis." },
+        { "x": 0.495, "y": 0.33, "label": "Patella", "text": "Superimposed on the distal femur in this projection. Patellofemoral disease needs a skyline view." },
+        { "x": 0.395, "y": 0.585, "label": "Fibular head", "text": "A landmark for the lateral side and the attachment of the fibular collateral ligament and biceps femoris tendon." }
+      ],
+      "source": "Wikimedia Commons · Ptrump16",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ]
+}
