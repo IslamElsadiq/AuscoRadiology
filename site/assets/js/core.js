@@ -102,6 +102,13 @@
   ];
 
   A.chrome = function () {
+    if (!document.querySelector('link[rel="icon"]')) {
+      const l = document.createElement('link');
+      l.rel = 'icon';
+      l.type = 'image/svg+xml';
+      l.href = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" fill="#070809"/><circle cx="12" cy="12" r="8" fill="none" stroke="#e0453a" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="#e0453a"/></svg>');
+      document.head.appendChild(l);
+    }
     const here = (location.pathname.split('/').pop() || 'index.html');
     const top = document.getElementById('chrome-top');
     if (top) {
