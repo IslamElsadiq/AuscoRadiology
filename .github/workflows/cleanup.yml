@@ -1,0 +1,42 @@
+name: Clean duplicates
+
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Normalise the liver manifest
+        run: |
+          cd site/data/liver
+          if [ ! -f manifest.json ]; then
+            f=$(ls manifest*.json 2>/dev/null | head -1)
+            if [ -n "$f" ]; then git mv "$f" manifest.json; fi
+          fi
+          if [ -f manifest.json ]; then
+            sed -i 's/axial (2)\.webp/axial.webp/g; s/axial-labels (2)\.png/axial-labels.png/g' manifest.json
+            grep -o 'data/liver/axial/[^"]*' manifest.json || true
+          fi
+          cd -
+
+      - name: Delete duplicate uploads
+        run: |
+          find site -type f -regextype posix-extended -regex '.* \([0-9]+\)\.[A-Za-z]+$' -print -delete
+
+      - name: Commit
+        run: |
+          git config user.name "diwan-agent"
+          git config user.email "diwan-agent@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to clean"; exit 0; fi
+          git commit -m "Clean duplicate uploads and normalise data paths"
+          git push
