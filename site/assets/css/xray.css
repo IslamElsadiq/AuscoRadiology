@@ -1,0 +1,30 @@
+/* radiograph viewer */
+.x-layout{display:grid;grid-template-columns:290px 1fr;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--panel);min-height:calc(100vh - 210px)}
+.x-side{border-right:1px solid var(--line);background:var(--bg-2);display:flex;flex-direction:column}
+.x-stage{position:relative;background:radial-gradient(circle at 50% 40%,#0b0d0e,#030404 70%);overflow:hidden;display:grid;place-items:center;touch-action:none;cursor:grab;padding:10px}
+.x-stage:active{cursor:grabbing}
+.x-transform{transform-origin:center center;max-width:100%;max-height:100%;display:flex;justify-content:center}
+.x-transform img{max-height:calc(100vh - 260px);width:auto;max-width:100%;display:block;user-select:none;-webkit-user-drag:none}
+#x-pins{position:absolute;inset:0;pointer-events:none;z-index:4}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;pointer-events:auto}
+.pin-dot{width:21px;height:21px;border-radius:50%;border:1px solid var(--accent);background:rgba(224,69,58,.24);
+  color:#fff;font-family:var(--mono);font-size:9.5px;display:grid;place-items:center;backdrop-filter:blur(2px);transition:.15s}
+.pin:hover .pin-dot,.pin.on .pin-dot{background:var(--accent);transform:scale(1.15)}
+.pin-lab{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#e6e2dd;
+  background:rgba(6,8,9,.84);border:1px solid var(--line-2);padding:2px 6px;border-radius:2px;white-space:nowrap;opacity:0;transition:.15s}
+.pin:hover .pin-lab,.pin.on .pin-lab{opacity:1}
+#x-pins.hide-labels .pin-lab{display:none}
+.x-note{position:absolute;left:14px;bottom:14px;right:14px;max-width:560px;background:rgba(8,10,11,.95);border:1px solid var(--line-2);
+  border-left:2px solid var(--accent);padding:12px 14px;border-radius:2px;z-index:6;display:none}
+.x-note h3{font-size:14px;margin-bottom:4px}
+.x-note p{font-size:13px;color:var(--ink-2);margin:0}
+.x-tools{position:absolute;right:12px;top:12px;display:flex;gap:6px;z-index:6;align-items:center;
+  background:rgba(8,10,11,.82);border:1px solid var(--line-2);border-radius:2px;padding:4px 7px}
+.x-tools label{display:flex;gap:6px;align-items:center;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--muted);cursor:pointer}
+@media (max-width:860px){
+  .x-layout{grid-template-columns:1fr}
+  .x-side{border-right:0;border-bottom:1px solid var(--line);max-height:40vh}
+  .x-stage{min-height:52vh}
+  .x-transform img{max-height:48vh}
+  .pin-lab{display:none}
+}
