@@ -1,0 +1,52 @@
+{
+ "id": "brain",
+ "title": "Brain",
+ "subtitle": "MRI \u00b7 four sequences on one grid",
+ "modality": "MRI",
+ "spacing": "1.5 \u00d7 1.5 \u00d7 1.5 mm",
+ "planes": {},
+ "sequences": [
+  {
+   "image": "data/brain/t1.webp",
+   "cols": 12,
+   "rows": 10,
+   "tile": 288,
+   "count": 111,
+   "step": 1,
+   "sourceCount": 111,
+   "label": "T1"
+  },
+  {
+   "image": "data/brain/t1c.webp",
+   "cols": 12,
+   "rows": 10,
+   "tile": 288,
+   "count": 112,
+   "step": 1,
+   "sourceCount": 112,
+   "label": "T1 + contrast"
+  },
+  {
+   "image": "data/brain/t2.webp",
+   "cols": 12,
+   "rows": 10,
+   "tile": 288,
+   "count": 110,
+   "step": 1,
+   "sourceCount": 110,
+   "label": "T2"
+  },
+  {
+   "image": "data/brain/flair.webp",
+   "cols": 12,
+   "rows": 10,
+   "tile": 288,
+   "count": 111,
+   "step": 1,
+   "sourceCount": 111,
+   "label": "FLAIR"
+  }
+ ],
+ "structures": [],
+ "note": "De-identified research data (defaced). Sequences are aligned to a common grid, so the same slice position shows the same anatomy in each."
+}
