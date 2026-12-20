@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viewer · AuscoRadiology</title>
+<meta name="description" content="Interactive slice viewer for real, openly licensed MRI and CT studies.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/notes.js" defer></script>
+<script src="assets/js/viewer.js" defer></script>
+</head>
+<body>
+<div id="chrome-top"></div>
+
+<main class="wrap" style="padding-top:22px;padding-bottom:34px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:16px">
+    <div>
+      <div class="eyebrow" style="margin-bottom:8px">Interactive study</div>
+      <h1 style="font-size:clamp(26px,4vw,38px)"><span id="case-title">Study</span> <span style="font-size:15px;color:var(--muted);font-weight:400;letter-spacing:0" id="case-sub"></span></h1>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px" id="case-badges"></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <a class="btn small" href="atlas.html">← Atlas</a>
+      <a class="btn small ghost" href="cases.html">Cases</a>
+    </div>
+  </div>
+
+  <div class="console">
+    <aside class="side">
+      <div id="side-body" style="display:flex;flex-direction:column;min-height:0;flex:1"></div>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-top">
+        <div class="seg" id="planes" role="group" aria-label="Plane"></div>
+        <div id="label-tools" style="display:flex;gap:14px;align-items:center;margin-left:auto">
+          <label class="mono" style="display:flex;gap:7px;align-items:center;cursor:pointer">
+            <input type="checkbox" id="only" checked style="accent-color:#e0453a"> selection only
+          </label>
+          <label class="mono" style="display:flex;gap:7px;align-items:center">
+            opacity <input type="range" id="opacity" min="0" max="90" value="42" style="width:70px">
+          </label>
+        </div>
+      </div>
+
+      <div class="stage-canvas" id="stage">
+        <canvas id="view" tabindex="0" aria-label="Slice image. Use the arrow keys or the mouse wheel to move through slices."></canvas>
+        <canvas id="overlay"></canvas>
+        <div class="scan-meta" id="scan-meta"></div>
+        <span class="orient t" id="o-t">A</span>
+        <span class="orient b" id="o-b">P</span>
+        <span class="orient l" id="o-l">R</span>
+        <span class="orient r" id="o-r">L</span>
+        <div class="hover-label" id="hover"></div>
+        <div class="loading-veil" id="veil"><div style="text-align:center"><div class="pulse"></div>Loading study</div></div>
+      </div>
+
+      <div class="stage-bottom">
+        <div class="scrub">
+          <span class="slice-count" id="slice-count">001 / 001</span>
+          <input type="range" id="slice-range" min="0" max="1" value="0" aria-label="Slice position">
+          <span style="display:flex;gap:6px">
+            <button class="icobtn" id="prev" aria-label="Previous slice">‹</button>
+            <button class="icobtn" id="next" aria-label="Next slice">›</button>
+          </span>
+        </div>
+        <div class="tools">
+          <div class="tool-group"><label for="bright">Brightness</label><input type="range" id="bright" min="40" max="200" value="100"></div>
+          <div class="tool-group"><label for="contrast">Contrast</label><input type="range" id="contrast" min="40" max="260" value="100"></div>
+          <div class="tool-group" style="margin-left:auto">
+            <button class="icobtn" id="zout" aria-label="Zoom out">−</button>
+            <span class="slice-count" id="zoom-level">100%</span>
+            <button class="icobtn" id="zin" aria-label="Zoom in">+</button>
+            <button class="icobtn" id="zreset" aria-label="Reset zoom" style="width:auto;padding:0 8px;font-size:10px;letter-spacing:.1em">FIT</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <p style="font-size:12.5px;color:var(--muted);margin-top:14px" id="case-src"></p>
+  <p style="font-size:12.5px;color:var(--dim);margin-top:4px">Scroll or drag the slider to move through the volume. Hover a labelled structure to read its name. Teaching text is under medical review.</p>
+</main>
+
+<div id="chrome-bottom"></div>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AuscoRadiology · Real scans, every layer, free</title>
+<meta name="description" content="A free teaching atlas of real CT, MRI, X-ray and ultrasound, with labelled structures and clinical cases. No account, no paywall.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/hero.js" defer></script>
+</head>
+<body>
+<div id="chrome-top"></div>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow" style="margin-bottom:16px">Free teaching atlas · no account</div>
+        <h1>Real scans.<br>Every layer,<br><em>free</em>.</h1>
+        <p class="lede">Scroll through a real knee MRI slice by slice, follow 48 labelled structures, and read four brain sequences side by side. Openly licensed data, built for new graduates who are learning on a phone between shifts.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="atlas.html">Explore the atlas ↗</a>
+          <a class="btn" href="cases.html">Clinical cases</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>3</b><span>volumes</span></div>
+          <div><b>48</b><span>labelled structures</span></div>
+          <div><b>4</b><span>clinical cases</span></div>
+          <div><b>0</b><span>paywalls</span></div>
+        </div>
+      </div>
+      <div class="scanner">
+        <div class="scanner-top"><span>MRI · KNEE</span><span id="hero-slice">AXIAL 053 / 120</span></div>
+        <div class="scanner-canvas-wrap">
+          <canvas id="hero-canvas"></canvas>
+          <div class="scanline"></div>
+          <span class="scanner-corner tl"></span>
+          <span class="scanner-corner br"></span>
+        </div>
+        <div class="scanner-foot">
+          <div><span class="eyebrow">From the atlas</span><b>The knee</b></div>
+          <a class="btn small ghost" href="viewer.html?id=knee">Open ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <div>
+          <div class="eyebrow">Where to start</div>
+          <h2>Four ways in</h2>
+        </div>
+        <p>Every section is open. Nothing is behind a login, an email form or a payment.</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="atlas.html">
+          <div class="thumb"><img src="img/thumb-knee.jpg" alt="Axial MRI slice of the knee" loading="lazy"></div>
+          <div class="body">
+            <span class="sub">Atlas · MRI · CT · X-ray</span>
+            <h3>Radiological images</h3>
+            <p>Real volumes with slice scrolling, windowing, zoom and labelled anatomy.</p>
+            <span class="arrow">OPEN THE ATLAS ↗</span>
+          </div>
+        </a>
+        <a class="card" href="cases.html">
+          <div class="thumb"><img src="img/thumb-liver.jpg" alt="Axial CT slice of the abdomen" loading="lazy"></div>
+          <div class="body">
+            <span class="sub">Cases · 4 studies</span>
+            <h3>Clinical cases</h3>
+            <p>History, imaging, questions and teaching points. Decide before you reveal.</p>
+            <span class="arrow">TAKE A CASE ↗</span>
+          </div>
+        </a>
+        <a class="card" href="ultrasound.html">
+          <div class="thumb"><img src="img/us-liver-kidney.jpg" alt="Ultrasound of liver and right kidney" loading="lazy"></div>
+          <div class="body">
+            <span class="sub">Ultrasound · 10 images</span>
+            <h3>Ultrasound &amp; probe trainer</h3>
+            <p>Move the probe over a body map and see what each window shows.</p>
+            <span class="arrow">PICK UP THE PROBE ↗</span>
+          </div>
+        </a>
+        <a class="card" href="repetition.html">
+          <div class="thumb"><img src="img/thumb-brain-t2.jpg" alt="Axial T2 MRI of the brain" loading="lazy"></div>
+          <div class="body">
+            <span class="sub">Repetition · spaced</span>
+            <h3>Repetition quiz</h3>
+            <p>Image questions scheduled at 1, 3, 7, 14 and 30 days so it stays.</p>
+            <span class="arrow">START REVIEWING ↗</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <div>
+          <div class="eyebrow">Why this exists</div>
+          <h2>Teaching material that behaves like the real thing</h2>
+        </div>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="mono">01 · Real data</div>
+          <h3>Scans, not drawings</h3>
+          <p>Every image comes from a published, de-identified clinical dataset with a licence that allows redistribution. Each study lists its source and licence, and nothing is traced or invented.</p>
+        </div>
+        <div class="feature">
+          <div class="mono">02 · Labelled</div>
+          <h3>Anatomy on the image</h3>
+          <p>The knee atlas carries 48 structures mapped to the original MRI. Hover any coloured region to read its name, or jump straight to a slice where the structure appears.</p>
+        </div>
+        <div class="feature">
+          <div class="mono">03 · Phone first</div>
+          <h3>Built for a phone in a corridor</h3>
+          <p>No app, no install, no login. Images load as compact sheets, the viewer works with a thumb, and your progress stays in this browser.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <div>
+          <div class="eyebrow">Inside the atlas</div>
+          <h2>Three studies, three modalities</h2>
+        </div>
+        <a class="btn small" href="atlas.html">All studies ↗</a>
+      </div>
+      <div class="study-grid">
+        <a class="study" href="viewer.html?id=knee">
+          <div class="shot"><img src="img/thumb-knee-sag.jpg" alt="Sagittal knee MRI" loading="lazy"><span class="badge tag">MRI</span></div>
+          <div class="info">
+            <h3>Knee · 48 structures</h3>
+            <div class="facts"><span>Axial · coronal · sagittal</span><span>0.27 mm</span></div>
+            <span class="go">OPEN VIEWER ↗</span>
+          </div>
+        </a>
+        <a class="study" href="viewer.html?id=liver">
+          <div class="shot"><img src="img/thumb-liver.jpg" alt="Axial abdominal CT" loading="lazy"><span class="badge tag">CT</span></div>
+          <div class="info">
+            <h3>Liver · CT abdomen</h3>
+            <div class="facts"><span>Soft-tissue window</span><span>2 mm</span></div>
+            <span class="go">OPEN VIEWER ↗</span>
+          </div>
+        </a>
+        <a class="study" href="viewer.html?id=brain">
+          <div class="shot"><img src="img/thumb-brain-t1c.jpg" alt="Axial post-contrast T1 MRI of the brain" loading="lazy"><span class="badge tag">MRI</span></div>
+          <div class="info">
+            <h3>Brain · four sequences</h3>
+            <div class="facts"><span>T1 · T1+C · T2 · FLAIR</span><span>1.5 mm</span></div>
+            <span class="go">OPEN VIEWER ↗</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap" style="display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center">
+      <div>
+        <div class="eyebrow">Open by design</div>
+        <h2 style="font-size:clamp(24px,3vw,32px);margin:8px 0 14px">Free means free, and it stays that way</h2>
+        <p style="color:var(--ink-2);max-width:56ch">This site has no subscription tier, no trial, no locked "premium" examination. The images are openly licensed, the code is public, and every dataset is credited on the sources page with its licence spelled out.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+          <a class="btn" href="sources.html">Sources and licences</a>
+          <a class="btn ghost" href="experts.html">Who made this</a>
+        </div>
+      </div>
+      <div style="border:1px solid var(--line);background:var(--bg-2);padding:18px;border-radius:3px">
+        <div class="mono" style="margin-bottom:12px">Data behind the images</div>
+        <table class="data" style="font-size:12.5px">
+          <tr><td>SPL Knee Atlas</td><td style="text-align:right;color:var(--dim)">3D Slicer, part B</td></tr>
+          <tr><td>MSD liver CT</td><td style="text-align:right;color:var(--dim)">CC BY-SA 4.0</td></tr>
+          <tr><td>UPENN-GBM brain MRI</td><td style="text-align:right;color:var(--dim)">CC BY 4.0</td></tr>
+          <tr><td>Radiographs &amp; ultrasound</td><td style="text-align:right;color:var(--dim)">CC0 / CC BY / CC BY-SA</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="chrome-bottom"></div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultrasound · AuscoRadiology</title>
+<meta name="description" content="Real ultrasound images with a probe trainer: pick a window and see what it shows.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/us.js" defer></script>
+</head>
+<body>
+<div id="chrome-top"></div>
+
+<main class="wrap" style="padding-top:36px;padding-bottom:44px">
+  <div class="block-head">
+    <div>
+      <div class="eyebrow" style="margin-bottom:10px">Ultrasound</div>
+      <h1 style="font-size:clamp(28px,4.4vw,42px)">Pick a window, see the anatomy</h1>
+      <p style="color:var(--muted);margin-top:10px;max-width:62ch">Tap a region on the body map to see what a probe placed there shows, with the pattern to recognise and what makes it abnormal.</p>
+    </div>
+    <span class="tag red">Still frames · not real-time</span>
+  </div>
+
+  <div class="us-layout">
+    <div>
+      <div class="us-stage">
+        <img id="us-img" src="img/us-liver-kidney.jpg" alt="">
+        <div class="cap">
+          <b id="us-title">Liver and right kidney</b>
+          <p id="us-caption"></p>
+          <div class="lic" id="us-licence"></div>
+        </div>
+      </div>
+      <div class="us-thumbs" id="us-thumbs"></div>
+    </div>
+
+    <aside>
+      <div class="body-map">
+        <div class="mono" style="margin-bottom:10px">Probe position</div>
+        <svg viewBox="0 0 200 240" role="img" aria-label="Body map with probe positions">
+          <defs>
+            <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#161b1e"/><stop offset="1" stop-color="#0d1113"/>
+            </linearGradient>
+          </defs>
+          <rect x="88" y="2" width="24" height="20" rx="6" fill="url(#tg)" stroke="#2a3238"/>
+          <path d="M62 24 C42 32 30 52 30 84 L34 150 C34 196 60 230 100 234 C140 230 166 196 166 150 L170 84 C170 52 158 32 138 24 Z"
+                fill="url(#tg)" stroke="#2a3238"/>
+          <path d="M100 26 V230" stroke="#232a2f" stroke-dasharray="3 5"/>
+          <path d="M46 66 C62 58 78 60 96 64 M154 66 C138 58 122 60 104 64" stroke="#232a2f" fill="none"/>
+          <path d="M40 96 C58 90 74 92 94 96 M160 96 C142 90 126 92 106 96" stroke="#232a2f" fill="none"/>
+          <path d="M44 128 C60 122 76 124 94 128 M156 128 C140 122 124 124 106 128" stroke="#232a2f" fill="none"/>
+          <g id="body-map"></g>
+        </svg>
+        <div class="mono" style="margin-top:10px;font-size:9px" id="us-window"></div>
+      </div>
+
+      <div style="border:1px solid var(--line);background:var(--panel);border-radius:3px;margin-top:14px;overflow:hidden">
+        <div class="side-head"><h2>Windows</h2></div>
+        <div id="region-list"></div>
+      </div>
+
+      <div style="border:1px solid var(--line);background:var(--bg-2);border-radius:3px;margin-top:14px;padding:14px">
+        <div class="mono" style="margin-bottom:8px">What to look for</div>
+        <p id="us-note" style="font-size:13px;color:var(--ink-2);margin:0"></p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="review-banner" style="margin-top:24px">
+    <span>◆</span>
+    <span>These are real still frames from published, openly licensed sources, not a live scanner. A probe trainer cannot teach the dynamic part of ultrasound; use it to learn what each window should look like.</span>
+  </div>
+</main>
+
+<div id="chrome-bottom"></div>
+</body>
+</html>

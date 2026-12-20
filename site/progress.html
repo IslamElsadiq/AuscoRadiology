@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Progress · AuscoRadiology</title>
+<meta name="description" content="Your progress and review schedule, stored only in your browser.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/progress.js" defer></script>
+</head>
+<body>
+<div id="chrome-top"></div>
+
+<main class="wrap" style="padding-top:36px;padding-bottom:44px">
+  <div class="block-head">
+    <div>
+      <div class="eyebrow" style="margin-bottom:10px">Your learning</div>
+      <h1 style="font-size:clamp(28px,4.4vw,42px)">Progress</h1>
+      <p style="color:var(--muted);margin-top:10px;max-width:60ch">No account, no email, no tracking. Everything on this page is stored in this browser on this device.</p>
+    </div>
+    <button class="btn small ghost" id="reset">Reset progress</button>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat"><b id="st-xp">0</b><span>Experience points</span></div>
+    <div class="stat"><b id="st-streak">0</b><span>Day streak</span></div>
+    <div class="stat"><b id="st-acc">—</b><span>Accuracy</span></div>
+    <div class="stat"><b id="st-due">0</b><span>Reviews due now</span></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:20px" class="prog-grid">
+    <div style="border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:18px">
+      <div class="mono" style="margin-bottom:16px">Modules</div>
+      <div id="modules"></div>
+      <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:14px;display:flex;justify-content:space-between">
+        <span style="font-size:13.5px;color:var(--muted)">Clinical cases completed</span>
+        <span class="mono" id="case-done">0</span>
+      </div>
+    </div>
+
+    <div style="border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:18px">
+      <div class="mono" style="margin-bottom:14px">How your reviews are scheduled</div>
+      <div class="sched" style="margin-bottom:14px"><span>1d</span><span>3d</span><span>7d</span><span>14d</span><span>30d</span></div>
+      <p style="font-size:13px;color:var(--muted)">A correct answer moves a question to the next interval. A missed answer returns tomorrow. Intervals count from your last review, and reviewing the same question again does not double-count it.</p>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:0">This measures how much of the content here you have worked through, not your overall medical knowledge.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:22px">
+    <div class="mono" style="margin-bottom:12px">Recent answers</div>
+    <div id="recent"></div>
+  </div>
+</main>
+
+<div id="chrome-bottom"></div>
+
+<style>@media (max-width:860px){.prog-grid{grid-template-columns:1fr !important}}</style>
+</body>
+</html>
